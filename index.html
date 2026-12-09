@@ -737,6 +737,91 @@
       cursor: pointer;
       margin-top: 8px;
     }
+        /* ==================== 5.9 吋以下小螢幕手機專屬防擁擠優化 ==================== */
+    @media (max-width: 420px) {
+      .vip-hero {
+        padding: 20px 14px 44px;
+      }
+      .vip-title {
+        font-size: 20px;
+      }
+      .vip-sub {
+        font-size: 12px;
+      }
+      .container {
+        margin-top: -28px;
+        padding: 0 10px; /* 縮小左右外邊距，釋放卡片內部空間 */
+      }
+      .card {
+        padding: 15px 13px; /* 卡片內距變緊湊，文字不再擠成一團 */
+        border-radius: 16px;
+        margin-bottom: 14px;
+      }
+      .card-title {
+        font-size: 15px;
+      }
+      .tab-btn {
+        padding: 10px 6px;
+        font-size: 13px;
+      }
+      .tab-btn span.tab-hint {
+        font-size: 10px;
+      }
+      .seg-grid {
+        gap: 5px; /* 3顆按鈕間距微調，避免文字換行 */
+      }
+      .seg-btn {
+        padding: 8px 2px;
+      }
+      .seg-btn .s-title {
+        font-size: 11.5px;
+      }
+      .seg-btn .s-sub {
+        font-size: 9.5px;
+      }
+      .vip-input {
+        height: 44px;
+        font-size: 17px;
+      }
+      .dash-grid {
+        gap: 8px;
+      }
+      .dash-item {
+        padding: 10px;
+      }
+      .d-num {
+        font-size: 18px;
+      }
+      .hero-stat .d-num {
+        font-size: 22px;
+      }
+      .grand-cash-val {
+        font-size: 23px;
+      }
+      .reno-card {
+        padding: 10px;
+      }
+      .reno-name {
+        font-size: 12.5px;
+      }
+      .reno-tag {
+        font-size: 11px;
+        padding: 3px 6px;
+      }
+      .vs-grid {
+        gap: 7px;
+      }
+      .vs-col {
+        padding: 10px 8px;
+      }
+      .agent-vip-card {
+        padding: 16px 13px;
+      }
+      .sub-btn {
+        font-size: 12px;
+        padding: 10px 4px;
+      }
+    }
   </style>
 </head>
 <body>
