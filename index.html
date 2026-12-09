@@ -740,6 +740,7 @@
           </div>
         </div>
       </section>
+      </div>
     <!-- =========================================================
          模式二：薪資反推買房上限（銀行購買力實測）
          ========================================================= -->
@@ -1038,7 +1039,7 @@
     }
 
     function getDefaultAvatarSVG() {
-      return `<svg viewBox="0 0 100 100" width="64" height="64" xmlns="http://w3.org">
+      return `<svg viewBox="0 0 100 100" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="vipBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>
           <linearGradient id="vipGold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
@@ -1377,7 +1378,7 @@
 
       function gfMul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
       function getGenPoly(ecLen) {
-        let poly =;
+        let poly = [1];
         for (let i = 0; i < ecLen; i++) {
           const next = new Array(poly.length + 1).fill(0);
           for (let j = 0; j < poly.length; j++) { next[j] ^= poly[j]; next[j + 1] ^= gfMul(poly[j], EXP[i]); }
@@ -1494,7 +1495,15 @@
           up = !up;
         }
 
-        const fmtBits =;
+        const formatData = 0b01000; // L 級錯誤修正、遮罩 0
+let remainder = formatData << 10;
+
+for (let i = 14; i >= 10; i--) {
+  if ((remainder >>> i) & 1) remainder ^= 0x537 << (i - 10);
+}
+
+const formatValue = ((formatData << 10) | remainder) ^ 0x5412;
+const fmtBits = Array.from({ length: 15 }, (_, i) => (formatValue >>> i) & 1);
         const fmtCoords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
         const fmtCoords2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
         for (let i = 0; i < 15; i++) { grid[fmtCoords1[i][0]][fmtCoords1[i][1]] = fmtBits[i]; grid[fmtCoords2[i][0]][fmtCoords2[i][1]] = fmtBits[i]; }
@@ -1510,7 +1519,7 @@
       }
 
       function renderToCanvas(canvas, text, sizePx = 200, color = "#0f172a") {
-        const matrix = generateMatrix(text), count = matrix.length, quietZone = 2, totalModules = count + quietZone * 2, scale = sizePx / totalModules;
+        const matrix = generateMatrix(text), count = matrix.length, quietZone = 4, totalModules = count + quietZone * 2, scale = sizePx / totalModules;
         canvas.width = sizePx; canvas.height = sizePx;
         const ctx = canvas.getContext("2d");
         ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, sizePx, sizePx);
