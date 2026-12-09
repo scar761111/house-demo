@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>2026 VIP 購屋財務與裝潢精算系統 V4 旗艦版</title>
+  <title>2026 VIP 購屋財務與裝潢精算系統 V4.1 旗艦版</title>
   <style>
     :root {
       --midnight: #0f172a;
@@ -35,7 +35,7 @@
       background: var(--platinum-bg);
       color: var(--text-dark);
       line-height: 1.5;
-      padding-bottom: 64px;
+      padding-bottom: 68px;
     }
 
     /* 展示版頂部業務體驗換皮橫幅 (正式版透過 isDemoMode: false 自動隱藏) */
@@ -381,7 +381,7 @@
       border-left: 3px solid var(--gold);
     }
 
-    /* V4 新增：新青安 1,000 萬超額自動拆分提示條 */
+    /* 新青安 1,000 萬超額自動拆分提示條 */
     .split-loan-badge {
       display: none;
       margin-top: 8px;
@@ -500,27 +500,53 @@
       text-align: center;
     }
 
-    /* V4 新增：A案 vs B案 並排 PK 比較區塊 */
-    .ab-btn-row {
+    /* V4.1 升級：A案 vs B案 即時輸入 PK 卡片與表格 */
+    .ab-edit-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-bottom: 12px;
     }
-    .ab-save-btn {
-      padding: 10px 8px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--midnight);
+    .ab-plan-box {
+      border-radius: 12px;
+      padding: 10px;
+      border: 1.5px solid #cbd5e1;
       background: #f8fafc;
-      color: var(--midnight);
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
     }
-    .ab-save-btn.plan-b {
+    .ab-plan-box.plan-b {
       border-color: var(--gold);
       background: #fffbeb;
-      color: #92400e;
+    }
+    .ab-plan-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .ab-sync-btn {
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--midnight);
+      color: #fbbf24;
+      border: none;
+      padding: 3px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .ab-plan-box.plan-b .ab-sync-btn {
+      background: var(--gold);
+      color: #ffffff;
+    }
+    .ab-mini-input {
+      width: 100%;
+      height: 34px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 0 7px;
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--midnight);
+      background: #ffffff;
     }
     .ab-table {
       width: 100%;
@@ -750,7 +776,7 @@
     }
     .sub-btn.gold-outline { border-color: var(--gold); background: #fffbeb; color: #92400e; }
 
-    /* V4 新增：展示版底部開發者自動招單區塊 */
+    /* 展示版底部開發者自動招單區塊 */
     .dev-promo-card {
       background: #1e293b;
       color: #f8fafc;
@@ -772,20 +798,21 @@
       font-size: 12.5px;
     }
 
-    /* 手機版底部懸浮快捷列 */
+    /* 手機版底部懸浮快捷列 (確保永遠置頂懸浮不消失) */
     .mobile-sticky-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(15, 23, 42, 0.96);
+      background: rgba(15, 23, 42, 0.98);
       backdrop-filter: blur(8px);
       border-top: 1.5px solid var(--gold);
       padding: 9px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      z-index: 90;
+      z-index: 950;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
     }
     @media (min-width: 960px) { .mobile-sticky-bar { display: none; } }
 
@@ -864,7 +891,7 @@
   </style>
 </head>
 <body>
-  <!-- V4 展示版專屬：業務 1 秒預覽自己名字與電話（正式交付客戶時設 isDemoMode: false 即自動隱藏） -->
+  <!-- 展示版專屬：業務 1 秒預覽自己名字與電話（正式交付客戶時設 isDemoMode: false 即自動隱藏） -->
   <div class="demo-try-bar" id="demoTryBar">
     <div class="demo-try-inner">
       <div class="demo-inputs">
@@ -879,9 +906,9 @@
 
   <header class="vip-hero">
     <div class="hero-inner">
-      <div class="vip-tag">✦ 2026 PRIVATE WEALTH EDITION · V4 FLAGSHIP</div>
+      <div class="vip-tag">✦ 2026 PRIVATE WEALTH EDITION · V4.1 FLAGSHIP</div>
       <h1 class="vip-title">VIP 購屋財務與裝潢精算系統</h1>
-      <p class="vip-sub">雙向購屋力評估 × 新青安千萬額度拆分 × 收支比壓力測試 × A/B兩案並排PK</p>
+      <p class="vip-sub">雙向購屋力評估 × 新青安千萬額度拆分 × 收支比壓力測試 × A/B兩案即時PK</p>
     </div>
   </header>
 
@@ -939,7 +966,6 @@
               <div class="hint-banner" id="policyNote">
                 💡 2026 首購 / 新青安 3.0：享高成數與最長 40 年期、5 年寬限期優惠（貸款超過 1,000 萬系統將自動拆分一般首購利率）。
               </div>
-              <!-- V4 新增：新青安超過 1,000 萬自動拆分提示 -->
               <div class="split-loan-badge" id="splitLoanBadge">
                 ⚖️ 已自動啟用【新青安 1,000 萬上限拆分精算】：前 1,000 萬享優惠利率，超額部分依一般首購 2.35% 合併計算。
               </div>
@@ -1027,132 +1053,6 @@
             </div>
           </section>
         </div>
-        <!-- 模式二：薪資反推買房上限 -->
-        <div id="tabReverse" class="tab-panel">
-          <section class="card">
-            <div class="card-header">
-              <div class="card-title"><span class="step-badge">★</span>家庭月收反推購屋上限</div>
-              <span style="font-size: 11.5px; color: var(--text-muted);">銀行安全負債比推算</span>
-            </div>
-
-            <div class="form-group">
-              <div class="label-row">
-                <label class="form-label" for="revMonthlyIncome">家庭每月總收入（稅後/實領）</label>
-                <span class="pill-val gold" id="revSafeBudgetLabel">建議月付 3.5 萬</span>
-              </div>
-              <div class="input-box">
-                <input type="number" id="revMonthlyIncome" class="vip-input" value="10" min="2" max="500" step="0.5" inputmode="decimal" />
-                <span class="input-suffix">萬元/月</span>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <div class="label-row">
-                <label class="form-label" for="revDebtRatio">房貸月付佔收入比例（銀行負債比）</label>
-                <span class="pill-val" id="revRatioVal">35 % (舒適安全)</span>
-              </div>
-              <input type="range" id="revDebtRatio" min="25" max="60" step="5" value="35" />
-              <div class="ticks"><span>25%(保守)</span><span>35%(建議)</span><span>45%(積極)</span><span>60%(銀行上限)</span></div>
-            </div>
-
-            <div class="form-group">
-              <div class="label-row">
-                <label class="form-label" for="revCashOnHand">手邊已備自備款現金（含裝潢預備金）</label>
-              </div>
-              <div class="input-box">
-                <input type="number" id="revCashOnHand" class="vip-input" value="350" min="30" max="20000" step="10" inputmode="decimal" />
-                <span class="input-suffix">萬元</span>
-              </div>
-            </div>
-
-            <div class="dashboard-panel">
-              <div class="dash-grid">
-                <div class="dash-item hero-stat">
-                  <div>
-                    <div class="d-label">您的理想購屋總價上限</div>
-                    <div class="d-sub" id="revLimitSub">依目前利率與貸款年限推算</div>
-                  </div>
-                  <div class="d-num"><span id="revMaxHousePrice">1,384</span><span class="d-unit">萬</span></div>
-                </div>
-                <div class="dash-item">
-                  <div class="d-label">銀行可貸最高額度</div>
-                  <div class="d-num"><span id="revMaxLoan">1,107</span><span class="d-unit">萬</span></div>
-                </div>
-                <div class="dash-item">
-                  <div class="d-label">應備頭期自備款</div>
-                  <div class="d-num"><span id="revNeedDown">277</span><span class="d-unit">萬</span></div>
-                </div>
-              </div>
-              <button type="button" id="applyReverseBtn" class="poster-cta-btn" style="margin-top: 11px; margin-bottom: 0; padding: 11px; font-size: 13.5px;">
-                ⚡ 一鍵將反推總價同步更新至全包總覽
-              </button>
-            </div>
-          </section>
-        </div>
-
-        <!-- 第二步：裝潢與修繕預算 -->
-        <section class="card">
-          <div class="card-header">
-            <div class="card-title"><span class="step-badge">2</span>裝潢與修繕預算估算</div>
-            <span style="font-size: 11.5px; color: var(--text-muted);">依地區行情連動</span>
-          </div>
-
-          <div class="form-group">
-            <div class="label-row"><span class="form-label">物件所在地區（影響工班與材料行情）</span></div>
-            <div class="seg-grid" id="regionGroup">
-              <button type="button" class="seg-btn" data-mult="1.15" data-region="雙北都會區">
-                <span class="s-title">雙北地區</span>
-                <span class="s-sub">行情 × 1.15</span>
-              </button>
-              <button type="button" class="seg-btn active" data-mult="1.00" data-region="桃竹中彰投">
-                <span class="s-title">桃竹中彰投</span>
-                <span class="s-sub">標準 × 1.00</span>
-              </button>
-              <button type="button" class="seg-btn" data-mult="0.90" data-region="雲嘉南高屏">
-                <span class="s-title">雲嘉南高屏</span>
-                <span class="s-sub">行情 × 0.90</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <div class="label-row">
-              <label class="form-label" for="pingSlider">室內實際坪數（不含公設車位）</label>
-              <span class="pill-val" id="pingValue">25 坪</span>
-            </div>
-            <input type="range" id="pingSlider" min="8" max="80" step="1" value="25" />
-            <div class="ticks"><span>8坪</span><span>20坪</span><span>35坪</span><span>50坪</span><span>80坪</span></div>
-          </div>
-
-          <div class="form-group">
-            <div class="label-row"><span class="form-label">屋況與裝修等級</span></div>
-            <div class="reno-list" id="renoOptions">
-              <button type="button" class="reno-card active" data-min="3.5" data-max="5.0" data-level="新成屋·輕裝修">
-                <div><div class="reno-name">新成屋 / 輕裝修（天花板·系統櫃·冷氣）</div></div>
-                <div class="reno-tag" data-base="3.5~5.0">3.5 ~ 5.0 萬/坪</div>
-              </button>
-              <button type="button" class="reno-card" data-min="6.0" data-max="8.5" data-level="中古屋·局部翻新">
-                <div><div class="reno-name">中古屋 / 局部翻新（廚衛更新·木作·油漆）</div></div>
-                <div class="reno-tag" data-base="6.0~8.5">6.0 ~ 8.5 萬/坪</div>
-              </button>
-              <button type="button" class="reno-card" data-min="9.0" data-max="13.0" data-level="老屋·全室基礎翻新">
-                <div><div class="reno-name">老屋 / 全室基礎翻新（水電管線重拉·泥作防水）</div></div>
-                <div class="reno-tag" data-base="9.0~13.0">9.0 ~ 13.0 萬/坪</div>
-              </button>
-            </div>
-          </div>
-
-          <div class="dashboard-panel" style="margin-top: 11px;">
-            <div class="dash-item hero-stat">
-              <div>
-                <div class="d-label">預估裝潢總預算區間</div>
-                <div class="d-sub" id="renoFormulaNote">桃竹中彰投 · 25 坪 × 新成屋輕裝修</div>
-              </div>
-              <div class="d-num"><span id="renoRangeRes">88 ~ 125</span><span class="d-unit">萬</span></div>
-            </div>
-          </div>
-        </section>
-
         <!-- 第三步：租屋 vs 買房 10 年資產累積對比 -->
         <section class="card">
           <div class="card-header">
@@ -1190,50 +1090,89 @@
           </div>
         </section>
 
-        <!-- V4 新增第四步：A案 vs B案 兩間房子並排 PK 比較表 -->
-        <section class="card">
+        <!-- V4.1 升級第四步：A案 vs B案 兩間房子即時輸入並排 PK -->
+        <section class="card" id="abCompareSection">
           <div class="card-header">
-            <div class="card-title"><span class="step-badge">4</span>A 案 vs. B 案 兩間房子並排 PK</div>
-            <span style="font-size: 11.5px; color: var(--text-muted);">現場看屋決策神器</span>
+            <div class="card-title"><span class="step-badge">4</span>A 案 vs. B 案 兩間房子即時 PK</div>
+            <span style="font-size: 11.5px; color: var(--text-muted);">直接改數字即刻對比</span>
           </div>
 
-          <div class="ab-btn-row">
-            <button type="button" class="ab-save-btn" id="savePlanABtn">📌 暫存目前試算為【A 案】</button>
-            <button type="button" class="ab-save-btn plan-b" id="savePlanBBtn">📌 暫存目前試算為【B 案】</button>
+          <div class="ab-edit-grid">
+            <!-- A 案輸入卡 -->
+            <div class="ab-plan-box">
+              <div class="ab-plan-top">
+                <strong style="font-size: 12.5px; color: var(--midnight);">🏠 物件 A 案</strong>
+                <button type="button" id="syncToABtn" class="ab-sync-btn">帶入上方</button>
+              </div>
+              <div style="font-size: 11px; color: #64748b; margin-bottom: 2px;">成交總價 (萬)</div>
+              <input type="number" id="inPriceA" value="1200" class="ab-mini-input" style="margin-bottom: 6px;" inputmode="decimal" />
+              <div style="font-size: 11px; color: #64748b; margin-bottom: 2px;">室內坪數 / 屋況</div>
+              <div style="display: flex; gap: 4px;">
+                <input type="number" id="inPingA" value="25" class="ab-mini-input" style="width: 44%; font-size: 13px;" inputmode="numeric" />
+                <select id="inRenoA" class="ab-mini-input" style="width: 56%; font-size: 11.5px; padding: 0 4px;">
+                  <option value="4.25" selected>新成屋</option>
+                  <option value="7.25">中古屋</option>
+                  <option value="11.0">老屋翻新</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- B 案輸入卡 -->
+            <div class="ab-plan-box plan-b">
+              <div class="ab-plan-top">
+                <strong style="font-size: 12.5px; color: #92400e;">🏡 物件 B 案</strong>
+                <button type="button" id="syncToBBtn" class="ab-sync-btn">帶入上方</button>
+              </div>
+              <div style="font-size: 11px; color: #78350f; margin-bottom: 2px;">成交總價 (萬)</div>
+              <input type="number" id="inPriceB" value="1050" class="ab-mini-input" style="margin-bottom: 6px; border-color: #f59e0b;" inputmode="decimal" />
+              <div style="font-size: 11px; color: #78350f; margin-bottom: 2px;">室內坪數 / 屋況</div>
+              <div style="display: flex; gap: 4px;">
+                <input type="number" id="inPingB" value="28" class="ab-mini-input" style="width: 44%; font-size: 13px; border-color: #f59e0b;" inputmode="numeric" />
+                <select id="inRenoB" class="ab-mini-input" style="width: 56%; font-size: 11.5px; padding: 0 4px; border-color: #f59e0b;">
+                  <option value="4.25">新成屋</option>
+                  <option value="7.25" selected>中古屋</option>
+                  <option value="11.0">老屋翻新</option>
+                </select>
+              </div>
+            </div>
           </div>
 
           <table class="ab-table">
             <thead>
               <tr>
-                <th style="width: 34%;">比較項目</th>
-                <th style="width: 33%;">🏠 物件 A 案</th>
-                <th style="width: 33%;">🏡 物件 B 案</th>
+                <th style="width: 34%;">PK 項目</th>
+                <th style="width: 33%;">🏠 A 案結果</th>
+                <th style="width: 33%;">🏡 B 案結果</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>成交總價</td>
-                <td id="abPriceA" style="font-weight: 800;">尚未暫存</td>
-                <td id="abPriceB" style="font-weight: 800;">尚未暫存</td>
-              </tr>
-              <tr>
-                <td>裝潢等級</td>
-                <td id="abRenoA">-</td>
-                <td id="abRenoB">-</td>
-              </tr>
-              <tr>
                 <td>寬限後月付</td>
-                <td id="abMonthA" style="font-weight: 800; color: var(--midnight);">-</td>
-                <td id="abMonthB" style="font-weight: 800; color: var(--midnight);">-</td>
+                <td id="abMonthA" style="font-weight: 800;">30,342 元</td>
+                <td id="abMonthB" style="font-weight: 800;">26,549 元</td>
+              </tr>
+              <tr>
+                <td>預估裝潢費</td>
+                <td id="abRenoA">106 萬</td>
+                <td id="abRenoB">203 萬</td>
               </tr>
               <tr>
                 <td>應備總現金</td>
-                <td id="abCashA" style="font-weight: 800; color: #b45309;">-</td>
-                <td id="abCashB" style="font-weight: 800; color: #b45309;">-</td>
+                <td id="abCashA" style="font-weight: 800; color: #b45309;">375 萬</td>
+                <td id="abCashB" style="font-weight: 800; color: #b45309;">439 萬</td>
               </tr>
               <tr>
-                <td>收支負債比</td>
-                <td id="abDtiA">-</td>
+                <td>家庭收支比</td>
+                <td id="abDtiA">30.3%</td>
+                <td id="abDtiB">26.5%</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="vs-verdict" id="abWinnerBanner" style="margin-top: 9px;">
+            🏆 PK 結論：A 案初期準備現金省 64 萬；B 案每月房貸少繳 3,793 元！
+          </div>
+        </section>
+      </div>
       <!-- ==================== 右側懸浮結果欄（桌面固定可視） ==================== -->
       <div class="col-right-sticky">
         <section class="card vip-summary">
@@ -1318,7 +1257,7 @@
           </div>
         </section>
 
-        <!-- V4 新增：展示版底部開發者自動招單區塊（正式版設 isDemoMode: false 即自動隱藏） -->
+        <!-- 展示版底部開發者自動招單區塊（正式版設 isDemoMode: false 即自動隱藏） -->
         <section class="dev-promo-card" id="devPromoSection">
           <div style="font-weight: 800; color: #fbbf24; font-size: 13.5px;">🛠️ 您是房仲、代銷或室內設計業務嗎？</div>
           <div style="color: #cbd5e1; margin-top: 4px; line-height: 1.45;">
@@ -1465,7 +1404,6 @@
     }
 
     function initAgentBranding() {
-      // 根據 isDemoMode 決定是否顯示頂部試用欄與底部開發者招單區
       if (!AGENT_CONFIG.isDemoMode) {
         if ($("demoTryBar")) $("demoTryBar").style.display = "none";
         if ($("devPromoSection")) $("devPromoSection").style.display = "none";
@@ -1539,7 +1477,7 @@
       // 1. 新青安 1,000 萬上限自動拆分精算邏輯
       const isFirstBuyer = state.buyerType === "first";
       const splitThresholdYuan = 1000 * 10000;
-      const excessRatePct = Math.max(state.rate, 2.35); // 超出 1,000 萬部分採一般銀行首購地板利率 2.35%
+      const excessRatePct = Math.max(state.rate, 2.35);
       let isSplitLoan = false;
       let graceMonthly = 0;
       let normalMonthly = 0;
@@ -1904,10 +1842,10 @@
       $("posterModal").classList.add("show");
     }
     /* =====================================================================
-       事件監聽器綁定與網頁初始化
+       事件監聽器綁定與網頁初始化（前半部）
        ===================================================================== */
     function bindEvents() {
-      // 0. V4 展示版專屬：1 秒輸入名字、店名、電話即時預覽換皮
+      // 0. 展示版專屬：1 秒輸入名字、店名、電話即時預覽換皮
       if (AGENT_CONFIG.isDemoMode) {
         $("tryNameInput").addEventListener("input", (e) => {
           const val = e.target.value.trim();
@@ -1948,6 +1886,7 @@
         state.householdIncome = Math.max(1, parseFloat(e.target.value) || 1);
         $("revMonthlyIncome").value = state.householdIncome;
         calculateAll();
+        updateABCompare();
       });
 
       $("currentRent").addEventListener("input", (e) => {
@@ -1990,6 +1929,7 @@
 
           calculateAll();
           calculateReverse();
+          updateABCompare();
         });
       });
 
@@ -1998,11 +1938,13 @@
         state.ltv = parseInt(e.target.value, 10);
         calculateAll();
         calculateReverse();
+        updateABCompare();
       });
       $("rateSlider").addEventListener("input", (e) => {
         state.rate = parseFloat(e.target.value);
         calculateAll();
         calculateReverse();
+        updateABCompare();
       });
       $("yearsSlider").addEventListener("input", (e) => {
         state.years = parseInt(e.target.value, 10);
@@ -2012,11 +1954,13 @@
         }
         calculateAll();
         calculateReverse();
+        updateABCompare();
       });
       $("graceSlider").addEventListener("input", (e) => {
         state.graceYears = parseInt(e.target.value, 10);
         calculateAll();
         calculateReverse();
+        updateABCompare();
       });
 
       // 5. 模式二：薪資反推輸入與不跳走同步帶入按鈕
@@ -2026,6 +1970,8 @@
             const val = Math.max(1, parseFloat($("revMonthlyIncome").value) || 1);
             state.householdIncome = val;
             $("householdIncome").value = val;
+            calculateAll();
+            updateABCompare();
           }
           calculateReverse();
         });
@@ -2059,6 +2005,7 @@
             tag.textContent = `${(bMin * state.regionMult).toFixed(1)} ~ ${(bMax * state.regionMult).toFixed(1)} 萬/坪`;
           });
           calculateAll();
+          updateABCompare();
         });
       });
 
@@ -2077,27 +2024,71 @@
           calculateAll();
         });
       });
+      // 7. V4.1 升級：A案 vs B案 兩間房子即時動態 PK 引擎
+      function updateABCompare() {
+        const calcOnePlan = (priceWan, pingVal, renoUnitMid) => {
+          const p = Math.max(0, Number(priceWan) || 0);
+          const loanWan = p * (state.ltv / 100);
+          const downWan = p - loanWan;
+          const loanYuan = loanWan * 10000;
+          const effectiveGrace = Math.min(state.graceYears, Math.max(0, state.years - 1));
+          const repayMonths = Math.max(1, (state.years - effectiveGrace) * 12);
 
-      // 7. V4 新增：A案 vs B案 並排 PK 暫存按鈕
-      const savePlanSnapshot = (slot) => {
-        const c = state.calc;
-        $(`abPrice${slot}`).textContent = `${fmtNum(state.housePrice)} 萬 (${state.ping}坪)`;
-        $(`abReno${slot}`).textContent = state.renoLevel.split("·")[0];
-        $(`abMonth${slot}`).textContent = `${fmtNum(c.normalMonthly)} 元`;
-        $(`abCash${slot}`).textContent = `${fmtNum(c.cashMin)}~${fmtNum(c.cashMax)} 萬`;
-        $(`abDti${slot}`).textContent = `${c.dtiRatio}%`;
-      };
+          let monthly = 0;
+          if (loanYuan > 0) {
+            if (state.buyerType === "first" && loanYuan > 10000000) {
+              const exRate = Math.max(state.rate, 2.35);
+              monthly = calcMonthlyPayment(10000000, state.rate, repayMonths) +
+                        calcMonthlyPayment(loanYuan - 10000000, exRate, repayMonths);
+            } else {
+              monthly = calcMonthlyPayment(loanYuan, state.rate, repayMonths);
+            }
+          }
+          const renoMid = Math.round(pingVal * renoUnitMid * state.regionMult);
+          const feeWan = p * state.agentFeeRate + Math.max(1.2, p * 0.002) + 3.0;
+          const totalCash = Math.round(downWan + renoMid + feeWan);
+          const incomeYuan = Math.max(10000, (Number(state.householdIncome) || 1) * 10000);
+          const dti = ((monthly / incomeYuan) * 100).toFixed(1);
 
-      $("savePlanABtn").addEventListener("click", () => {
-        savePlanSnapshot("A");
-        $("savePlanABtn").textContent = "✅ 已更新【A 案】數據";
-        setTimeout(() => { $("savePlanABtn").textContent = "📌 暫存目前試算為【A 案】"; }, 1800);
+          return { monthly: Math.round(monthly), renoMid, totalCash, dti };
+        };
+
+        const resA = calcOnePlan($("inPriceA").value, $("inPingA").value, parseFloat($("inRenoA").value));
+        const resB = calcOnePlan($("inPriceB").value, $("inPingB").value, parseFloat($("inRenoB").value));
+
+        $("abMonthA").textContent = `${fmtNum(resA.monthly)} 元`;
+        $("abMonthB").textContent = `${fmtNum(resB.monthly)} 元`;
+        $("abRenoA").textContent = `${fmtNum(resA.renoMid)} 萬`;
+        $("abRenoB").textContent = `${fmtNum(resB.renoMid)} 萬`;
+        $("abCashA").textContent = `${fmtNum(resA.totalCash)} 萬`;
+        $("abCashB").textContent = `${fmtNum(resB.totalCash)} 萬`;
+        $("abDtiA").textContent = `${resA.dti}%`;
+        $("abDtiB").textContent = `${resB.dti}%`;
+
+        const cashDiff = Math.abs(resA.totalCash - resB.totalCash);
+        const cashWinner = resA.totalCash <= resB.totalCash ? "A 案" : "B 案";
+        const monthDiff = Math.abs(resA.monthly - resB.monthly);
+        const monthWinner = resA.monthly <= resB.monthly ? "A 案" : "B 案";
+
+        $("abWinnerBanner").textContent =
+          `🏆 PK 結論：${cashWinner}初期準備現金省 ${fmtNum(cashDiff)} 萬；${monthWinner}每月房貸少繳 ${fmtNum(monthDiff)} 元！`;
+      }
+
+      ["inPriceA", "inPingA", "inRenoA", "inPriceB", "inPingB", "inRenoB"].forEach((id) => {
+        $(id).addEventListener("input", updateABCompare);
+        $(id).addEventListener("change", updateABCompare);
       });
 
-      $("savePlanBBtn").addEventListener("click", () => {
-        savePlanSnapshot("B");
-        $("savePlanBBtn").textContent = "✅ 已更新【B 案】數據";
-        setTimeout(() => { $("savePlanBBtn").textContent = "📌 暫存目前試算為【B 案】"; }, 1800);
+      $("syncToABtn").addEventListener("click", () => {
+        $("inPriceA").value = state.housePrice;
+        $("inPingA").value = state.ping;
+        updateABCompare();
+      });
+
+      $("syncToBBtn").addEventListener("click", () => {
+        $("inPriceB").value = state.housePrice;
+        $("inPingB").value = state.ping;
+        updateABCompare();
       });
 
       // 8. 隱藏規費明細展開 & 仲介費 1% / 2% 切換
@@ -2113,6 +2104,7 @@
           btn.classList.add("active");
           state.agentFeeRate = parseFloat(btn.dataset.rate);
           calculateAll();
+          updateABCompare();
         });
       });
 
@@ -2132,6 +2124,9 @@
       $("qrModal").addEventListener("click", (e) => {
         if (e.target === $("qrModal")) $("qrModal").classList.remove("show");
       });
+
+      // 初始化執行一次 A/B 案比對
+      updateABCompare();
     }
 
     // 啟動系統
