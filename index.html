@@ -539,13 +539,15 @@
       left: 18px;
       background: var(--midnight);
       color: #fbbf24;
-      font-size: 10.5px;
+      font-size: 21px;
       font-weight: 700;
-      padding: 2px 11px;
+      padding: 4px 14px;
       border-radius: 99px;
       border: 1px solid var(--gold);
+      max-width: calc(100% - 36px);
+      line-height: 1.3;
     }
-    .agent-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .agent-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
     .avatar-ring {
       width: 60px;
       height: 60px;
@@ -567,15 +569,16 @@
       background: linear-gradient(180deg, #06c755 0%, #05a847 100%);
       color: #ffffff;
       text-decoration: none;
-      font-size: 14px;
+      font-size: 28px;
       font-weight: 800;
       padding: 13px 12px;
       border-radius: var(--radius-md);
       box-shadow: 0 4px 14px rgba(6, 199, 85, 0.32);
       margin-bottom: 9px;
       text-align: center;
+      line-height: 1.35;
     }
-    .sub-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .sub-btn-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
     .sub-btn {
       display: flex;
       align-items: center;
@@ -583,13 +586,16 @@
       gap: 5px;
       padding: 10px 6px;
       border-radius: var(--radius-md);
-      font-size: 12.5px;
+      font-size: 25px;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       border: 1.5px solid var(--midnight);
       background: #ffffff;
       color: var(--midnight);
+      line-height: 1.35;
+      white-space: normal;
+      text-align: center;
     }
     .sub-btn.gold-outline { border-color: var(--gold); background: #fffbeb; color: #92400e; }
 
@@ -692,7 +698,7 @@
       .vs-grid { gap: 6px; }
       .vs-col { padding: 9px 7px; }
       .agent-vip-card { padding: 15px 12px; }
-      .sub-btn { font-size: 11.5px; padding: 9px 4px; }
+      .sub-btn { font-size: 25px; padding: 9px 8px; }
       .demo-mini-input { width: 102px; }
     }
   </style>
@@ -707,7 +713,7 @@
         <input type="text" id="tryTitleInput" class="demo-mini-input" placeholder="品牌/店名(選填)" />
         <input type="tel" id="tryPhoneInput" class="demo-mini-input" placeholder="輸入手機號碼" />
       </div>
-      <a href="#devPromoSection" class="demo-order-link">🛠️ 喜歡這套？預約買斷客製</a>
+      <a href="https://scar761111.github.io/house-demo/#devPromoSection" class="demo-order-link">🛠️ 喜歡這套？預約買斷客製</a>
     </div>
   </div>
 
@@ -1168,19 +1174,19 @@
               <img id="agentAvatar" src="" alt="專屬顧問頭像" />
             </div>
             <div>
-              <div style="font-size: 17px; font-weight: 800; color: var(--midnight);" id="agentName">陳宥廷 資深不動產顧問（展示版）</div>
-              <div style="font-size: 12px; font-weight: 700; color: #b45309; margin: 2px 0;" id="agentTitle">VIP 不動產財務規劃 · 專屬買方顧問</div>
-              <div style="font-size: 11.5px; color: var(--text-muted);" id="agentTagline">專營首購新青安規劃 · 銀行成數評估 · 舊屋翻新一條龍</div>
+              <div style="font-size: 34px; line-height: 1.35; font-weight: 800; color: var(--midnight);" id="agentName">陳宥廷 資深不動產顧問（展示版）</div>
+              <div style="font-size: 24px; line-height: 1.4; font-weight: 700; color: #b45309; margin: 2px 0;" id="agentTitle">VIP 不動產財務規劃 · 專屬買方顧問</div>
+              <div style="font-size: 23px; line-height: 1.45; color: var(--text-muted);" id="agentTagline">專營首購新青安規劃 · 銀行成數評估 · 舊屋翻新一條龍</div>
             </div>
           </div>
 
           <a href="#" id="lineShareBtn" class="line-btn" target="_blank" rel="noopener">
-            💬 帶入完整試算報告 · 加 LINE 免費領取推薦物件
+            💬 前往測試版網站查看完整試算
           </a>
 
           <div class="sub-btn-grid">
-            <a href="tel:0900000000" id="phoneCallBtn" class="sub-btn">📞 撥打 0900000000</a>
-            <button type="button" id="openQrBtn" class="sub-btn gold-outline">📱 現場分享 QR Code</button>
+            <a href="https://scar761111.github.io/house-demo/#devPromoSection" id="phoneCallBtn" class="sub-btn">🌐 前往測試版網站</a>
+            <button type="button" id="openQrBtn" class="sub-btn gold-outline">📱 顯示測試網站 QR Code</button>
           </div>
         </section>
 
@@ -1190,8 +1196,8 @@
             把這套計算機換成<strong>「您的名字、大頭貼、電話與專屬 LINE」</strong>！<br />
             免月費 · 一次買斷終身使用 · 客戶試算完自動帶入預算加您 LINE
           </div>
-          <a href="#" id="devContactBtn" class="dev-promo-btn" target="_blank" rel="noopener">
-            💬 聯絡系統開發者 · 預約打造我的專屬版
+          <a href="https://scar761111.github.io/house-demo/#devPromoSection" id="devContactBtn" class="dev-promo-btn" target="_blank" rel="noopener">
+            💬 前往測試版網站
           </a>
         </section>
       </div>
@@ -1236,12 +1242,11 @@
   <script>
     const AGENT_CONFIG = {
       isDemoMode: true,
-      devLineUrl: "https://line.me",
+      testSiteUrl: "https://scar761111.github.io/house-demo/#devPromoSection",
       name: "陳宥廷 資深不動產顧問（展示版）",
       title: "VIP 不動產財務規劃 · 專屬買方顧問",
       tagline: "專營首購新青安規劃 · 銀行成數評估 · 舊屋翻新一條龍",
       phone: "0900000000",
-      lineId: "@viphouse-demo",
       avatarUrl: "",
       defaultRegionMult: 1.00
     };
@@ -1284,10 +1289,15 @@
 
       $("agentName").textContent = displayName;
       $("agentTitle").textContent = displayTitle;
-      $("agentTagline").innerHTML = `${AGENT_CONFIG.tagline}<br><strong style="color:#0f172a;">📞 聯絡專線：${displayPhone}</strong>`;
+      const tagline = $("agentTagline");
+      tagline.replaceChildren(document.createTextNode(`${AGENT_CONFIG.tagline}\n`));
+      const phoneLine = document.createElement("strong");
+      phoneLine.style.color = "#0f172a";
+      phoneLine.textContent = `📞 聯絡專線：${displayPhone}`;
+      tagline.appendChild(phoneLine);
       $("qrAgentLabel").textContent = "專屬顧問：" + displayName;
-      $("phoneCallBtn").href = "tel:" + displayPhone.replace(/[^0-9+]/g, "");
-      $("phoneCallBtn").textContent = `📞 撥打 ${displayPhone}`;
+      $("phoneCallBtn").href = AGENT_CONFIG.testSiteUrl;
+      $("phoneCallBtn").textContent = "🌐 前往測試版網站";
 
       if (AGENT_CONFIG.avatarUrl && AGENT_CONFIG.avatarUrl.trim() !== "") {
         $("agentAvatar").src = AGENT_CONFIG.avatarUrl;
@@ -1309,7 +1319,7 @@
         if ($("demoTryBar")) $("demoTryBar").style.display = "none";
         if ($("devPromoSection")) $("devPromoSection").style.display = "none";
       } else {
-        if ($("devContactBtn")) $("devContactBtn").href = AGENT_CONFIG.devLineUrl;
+        if ($("devContactBtn")) $("devContactBtn").href = AGENT_CONFIG.testSiteUrl;
       }
       renderAgentCard();
       document.querySelectorAll("#regionGroup .seg-btn").forEach((btn) => {
@@ -1322,10 +1332,8 @@
     function renderQRCode() {
       const canvas = $("qrCanvas");
       const ctx = canvas.getContext("2d");
-      const targetUrl = window.location.href.startsWith("http")
-        ? window.location.href
-        : "https://line.me" + encodeURIComponent(AGENT_CONFIG.lineId);
-      const qrApi = `https://qrserver.com{encodeURIComponent(targetUrl)}`;
+      const targetUrl = AGENT_CONFIG.testSiteUrl;
+      const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(targetUrl)}`;
 
       const img = new Image();
       img.crossOrigin = "anonymous";
@@ -1544,11 +1552,7 @@
         `■ 交屋+裝潢應備現金：約 ${fmtNum(c.cashMin)}~${fmtNum(c.cashMax)} 萬`,
         `請協助為我推薦符合預算的優質物件與銀行貸款方案！`
       ].join("\n");
-      const cleanId = AGENT_CONFIG.lineId.trim();
-      const baseUrl = cleanId.startsWith("@")
-        ? `https://line.me{encodeURIComponent(cleanId)}/?`
-        : `https://line.me?`;
-      $("lineShareBtn").href = baseUrl + encodeURIComponent(msg);
+      $("lineShareBtn").href = AGENT_CONFIG.testSiteUrl;
     }
 
     function generateReportPoster() {
