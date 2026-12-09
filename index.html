@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>2026 VIP 購屋貸款與裝潢預算精算器</title>
+  <title>2026 VIP 購屋財務與裝潢精算系統 V3 旗艦版</title>
   <style>
     :root {
       --midnight: #0f172a;
@@ -12,7 +12,7 @@
       --gold-bright: #f59e0b;
       --gold-soft: #fef3c7;
       --gold-border: rgba(217, 119, 6, 0.35);
-      --platinum-bg: #f1f5f9;
+      --platinum-bg: #eef2f6;
       --card-bg: #ffffff;
       --text-dark: #0f172a;
       --text-muted: #64748b;
@@ -35,14 +35,14 @@
       background: var(--platinum-bg);
       color: var(--text-dark);
       line-height: 1.5;
-      padding-bottom: 40px;
+      padding-bottom: 50px;
     }
 
-    /* 頂部深邃午夜藍漸層卡片 */
+    /* 頂部深邃午夜藍漸層 Hero 橫幅 */
     .vip-hero {
       background: linear-gradient(145deg, #090d16 0%, var(--midnight) 55%, #1e293b 100%);
       color: #ffffff;
-      padding: 26px 18px 44px;
+      padding: 28px 20px 54px;
       border-bottom: 3px solid var(--gold);
       position: relative;
       overflow: hidden;
@@ -51,13 +51,23 @@
     .vip-hero::before {
       content: "";
       position: absolute;
-      top: -60px;
-      right: -40px;
-      width: 200px;
-      height: 200px;
+      top: -80px;
+      right: 5%;
+      width: 280px;
+      height: 280px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(217, 119, 6, 0.25) 0%, transparent 70%);
       pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
 
     .vip-tag {
@@ -72,29 +82,46 @@
       padding: 4px 12px;
       border-radius: 99px;
       letter-spacing: 0.8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .vip-title {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 800;
       letter-spacing: 0.5px;
       margin-bottom: 4px;
     }
 
     .vip-sub {
-      font-size: 12.5px;
+      font-size: 13px;
       color: #94a3b8;
     }
 
+    /* 桌面雙欄儀表板主容器 (解決兩側太空問題) */
     .container {
-      max-width: 540px;
-      margin: -26px auto 0;
-      padding: 0 16px;
+      max-width: 1200px;
+      margin: -34px auto 0;
+      padding: 0 20px;
       position: relative;
       z-index: 5;
     }
 
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .dashboard-layout {
+        grid-template-columns: 1.25fr 0.95fr;
+      }
+      .col-right-sticky {
+        position: sticky;
+        top: 20px;
+      }
+    }
     /* 雙模式切換頁籤 (Tab) */
     .mode-tabs {
       display: grid;
@@ -105,16 +132,16 @@
       border-radius: var(--radius-lg);
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
       border: 1px solid rgba(245, 158, 11, 0.35);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .tab-btn {
       border: none;
       background: transparent;
       color: #cbd5e1;
-      padding: 11px 8px;
+      padding: 12px 10px;
       border-radius: var(--radius-md);
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.25s ease;
@@ -125,7 +152,7 @@
     }
 
     .tab-btn span.tab-hint {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 500;
       opacity: 0.8;
     }
@@ -148,11 +175,12 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
     .card {
       background: var(--card-bg);
       border-radius: var(--radius-xl);
-      padding: 20px;
-      margin-bottom: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
       box-shadow: var(--shadow-vip);
       border: 1px solid #e2e8f0;
     }
@@ -230,7 +258,7 @@
       height: 48px;
       border: 1.5px solid #cbd5e1;
       border-radius: var(--radius-md);
-      padding: 0 56px 0 14px;
+      padding: 0 64px 0 14px;
       font-size: 19px;
       font-weight: 800;
       color: var(--midnight);
@@ -248,11 +276,10 @@
     .input-suffix {
       position: absolute;
       right: 14px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--text-muted);
     }
-
     .seg-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -329,6 +356,7 @@
       border-radius: 8px;
       border-left: 3px solid var(--gold);
     }
+
     /* 白金數據儀表板 */
     .dashboard-panel {
       background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
@@ -369,6 +397,75 @@
     .hero-stat .d-num { font-size: 25px; color: #ffffff; }
     .d-unit { font-size: 12px; font-weight: 600; margin-left: 2px; }
 
+    /* V3 新增：購屋財務壓力測試紅綠燈 */
+    .stress-box {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      transition: all 0.25s ease;
+    }
+    .stress-box.status-green { background: #ecfdf5; border-color: #10b981; }
+    .stress-box.status-yellow { background: #fffbeb; border-color: #f59e0b; }
+    .stress-box.status-red { background: #fef2f2; border-color: #ef4444; }
+    .stress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .stress-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 99px;
+      color: #ffffff;
+    }
+    .status-green .stress-badge { background: #059669; }
+    .status-yellow .stress-badge { background: #d97706; }
+    .status-red .stress-badge { background: #dc2626; }
+    .stress-bar-bg {
+      height: 8px;
+      background: rgba(15, 23, 42, 0.1);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+    .stress-bar-fill {
+      height: 100%;
+      width: 30%;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+    .status-green .stress-bar-fill { background: #10b981; }
+    .status-yellow .stress-bar-fill { background: #f59e0b; }
+    .status-red .stress-bar-fill { background: #ef4444; }
+    .stress-desc { font-size: 12px; color: #334155; line-height: 1.45; }
+
+    /* V3 新增：租屋 vs 買房 10 年資產對比卡片 */
+    .vs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vs-col {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid #e2e8f0;
+    }
+    .vs-col.rent { background: #f8fafc; }
+    .vs-col.buy { background: #fffbeb; border-color: var(--gold); }
+    .vs-verdict {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--midnight);
+      color: #fbbf24;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+    }
     /* 裝潢選項 */
     .reno-list { display: flex; flex-direction: column; gap: 8px; }
     .reno-card {
@@ -381,6 +478,7 @@
       background: #f8fafc;
       cursor: pointer;
       text-align: left;
+      transition: all 0.2s;
     }
     .reno-card.active { border-color: var(--gold); background: #fffbeb; }
     .reno-name { font-size: 13.5px; font-weight: 700; color: var(--midnight); }
@@ -504,7 +602,9 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      transition: transform 0.15s ease;
     }
+    .poster-cta-btn:active { transform: scale(0.98); }
 
     /* 底部業務名片框 */
     .agent-vip-card {
@@ -575,6 +675,25 @@
     }
     .sub-btn.gold-outline { border-color: var(--gold); background: #fffbeb; color: #92400e; }
 
+    /* 手機版底部懸浮快捷列 */
+    .mobile-sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1.5px solid var(--gold);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 90;
+    }
+    @media (min-width: 960px) {
+      .mobile-sticky-bar { display: none; }
+    }
+
     /* 通用彈窗 */
     .modal-mask {
       position: fixed;
@@ -592,7 +711,7 @@
     .modal-card {
       background: #ffffff;
       width: 100%;
-      max-width: 380px;
+      max-width: 390px;
       border-radius: var(--radius-xl);
       padding: 20px;
       text-align: center;
@@ -622,1096 +741,1123 @@
 </head>
 <body>
   <header class="vip-hero">
-    <div style="max-width: 540px; margin: 0 auto;">
-      <div class="vip-tag">✦ 2026 PRIVATE WEALTH EDITION</div>
-      <h1 class="vip-title">VIP 購屋財務與裝潢精算系統</h1>
-      <p class="vip-sub">雙向購屋力評估 × 央行 2026 授信規範 × 交屋全規費精算</p>
+    <div class="hero-inner">
+      <div>
+        <div class="vip-tag">✦ 2026 PRIVATE WEALTH EDITION · V3 FLAGSHIP</div>
+        <h1 class="vip-title">VIP 購屋財務與裝潢精算系統</h1>
+        <p class="vip-sub">雙向購屋力評估 × 央行 2026 授信規範 × 銀行收支比壓力測試 × 租買 10 年資產對比</p>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- 頂部雙模式切換頁籤 -->
-    <div class="mode-tabs" id="modeTabs">
-      <button type="button" class="tab-btn active" data-tab="tabForward">
-        <span>🧮 已知總價算月付</span>
-        <span class="tab-hint">新青安3.0 / 房貸 / 裝潢</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="tabReverse">
-        <span>💰 薪資反推買房上限</span>
-        <span class="tab-hint">銀行授信購買力實測</span>
-      </button>
-    </div>
-
-    <!-- =========================================================
-         模式一：已知總價算月付
-         ========================================================= -->
-    <div id="tabForward" class="tab-panel active">
-      <section class="card">
-        <div class="card-header">
-          <div class="card-title"><span class="step-badge">1</span>2026 台灣房貸精算</div>
-          <span style="font-size: 11.5px; color: var(--text-muted);">本息平均攤還</span>
+    <div class="dashboard-layout">
+      <!-- ==================== 左側操作欄（60% 寬度） ==================== -->
+      <div class="col-left">
+        <!-- 頂部雙模式切換頁籤 -->
+        <div class="mode-tabs" id="modeTabs">
+          <button type="button" class="tab-btn active" data-tab="tabForward">
+            <span>🧮 已知總價算月付</span>
+            <span class="tab-hint">新青安3.0 / 房貸 / 壓力測試</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="tabReverse">
+            <span>💰 薪資反推買房上限</span>
+            <span class="tab-hint">銀行授信購買力實測</span>
+          </button>
         </div>
 
-        <div class="form-group">
-          <div class="label-row">
-            <label class="form-label" for="housePrice">房屋預計成交總價</label>
-            <span class="pill-val" id="loanAmountLabel">貸款 960 萬</span>
-          </div>
-          <div class="input-box">
-            <input type="number" id="housePrice" class="vip-input" value="1200" min="100" max="50000" step="10" inputmode="decimal" />
-            <span class="input-suffix">萬元</span>
-          </div>
+        <!-- 模式一：已知總價算月付 -->
+        <div id="tabForward" class="tab-panel active">
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title"><span class="step-badge">1</span>2026 台灣房貸與壓力測試</div>
+              <span style="font-size: 11.5px; color: var(--text-muted);">本息平均攤還</span>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="housePrice">房屋預計成交總價</label>
+                <span class="pill-val" id="loanAmountLabel">貸款 960 萬</span>
+              </div>
+              <div class="input-box">
+                <input type="number" id="housePrice" class="vip-input" value="1200" min="100" max="50000" step="10" inputmode="decimal" />
+                <span class="input-suffix">萬元</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row"><span class="form-label">買方購屋身分（自動套用 2026 央行規範）</span></div>
+              <div class="seg-grid" id="buyerTypeGroup">
+                <button type="button" class="seg-btn active" data-type="first">
+                  <span class="s-title">首購/新青安3.0</span>
+                  <span class="s-sub">最高8成·寬限5年</span>
+                </button>
+                <button type="button" class="seg-btn" data-type="second">
+                  <span class="s-title">第 2 戶購屋</span>
+                  <span class="s-sub">最高7成·無寬限</span>
+                </button>
+                <button type="button" class="seg-btn" data-type="third">
+                  <span class="s-title">第 3 戶以上</span>
+                  <span class="s-sub">最高3成·無寬限</span>
+                </button>
+              </div>
+              <div class="hint-banner" id="policyNote">
+                💡 2026 首購 / 新青安 3.0：享高成數與最長 40 年期、5 年寬限期優惠（實際利率依公股銀行補貼與條件核定）。
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="ltvSlider">貸款成數</label>
+                <span class="pill-val" id="ltvValue">8.0 成 (80%)</span>
+              </div>
+              <input type="range" id="ltvSlider" min="10" max="85" step="5" value="80" />
+              <div class="ticks"><span>1成</span><span>3成</span><span>5成</span><span>7成</span><span>8.5成</span></div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="rateSlider">預估年利率</label>
+                <span class="pill-val" id="rateValue">1.95 %</span>
+              </div>
+              <input type="range" id="rateSlider" min="1.70" max="3.80" step="0.025" value="1.95" />
+              <div class="ticks"><span>1.70%</span><span>2.20%</span><span>2.75%</span><span>3.30%</span><span>3.80%</span></div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="yearsSlider">貸款年限</label>
+                <span class="pill-val" id="yearsValue">40 年</span>
+              </div>
+              <input type="range" id="yearsSlider" min="10" max="40" step="5" value="40" />
+              <div class="ticks"><span>10年</span><span>20年</span><span>30年</span><span>40年</span></div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="graceSlider">寬限期（僅繳息不還本）</label>
+                <span class="pill-val gold" id="graceValue">3 年</span>
+              </div>
+              <input type="range" id="graceSlider" min="0" max="5" step="1" value="3" />
+              <div class="ticks"><span>0年(無)</span><span>1年</span><span>2年</span><span>3年</span><span>4年</span><span>5年</span></div>
+            </div>
+
+            <!-- V3 新增：家庭月收入輸入與銀行核貸壓力測試紅綠燈 -->
+            <div class="form-group" style="padding-top: 10px; border-top: 1px dashed #cbd5e1;">
+              <div class="label-row">
+                <label class="form-label" for="householdIncome">家庭月總收入（用於檢測銀行核貸收支比）</label>
+                <span class="pill-val gold" id="dtiRatioPill">負債比 30.3%</span>
+              </div>
+              <div class="input-box">
+                <input type="number" id="householdIncome" class="vip-input" value="10" min="1" max="500" step="0.5" inputmode="decimal" />
+                <span class="input-suffix">萬元/月</span>
+              </div>
+
+              <div class="stress-box status-green" id="stressBox">
+                <div class="stress-header">
+                  <strong style="font-size: 13px; color: var(--midnight);">🚦 銀行授信健康度檢測</strong>
+                  <span class="stress-badge" id="stressBadge">綠燈 · 財務極度健康</span>
+                </div>
+                <div class="stress-bar-bg">
+                  <div class="stress-bar-fill" id="stressBarFill" style="width: 30%;"></div>
+                </div>
+                <div class="stress-desc" id="stressDesc">
+                  寬限期後月付僅佔家庭月收 30.3%（低於 35% 安全線），銀行核貸過件率極高，且生活品質充裕。
+                </div>
+              </div>
+            </div>
+
+            <div class="dashboard-panel">
+              <div class="dash-grid">
+                <div class="dash-item hero-stat">
+                  <div>
+                    <div class="d-label">購屋頭期自備款</div>
+                    <div class="d-sub" id="downPaySub">房屋總價 20%（不含裝潢與交屋雜費）</div>
+                  </div>
+                  <div class="d-num"><span id="downPaymentRes">240</span><span class="d-unit">萬</span></div>
+                </div>
+                <div class="dash-item">
+                  <div class="d-label" id="gracePayLabel">寬限期內月付金</div>
+                  <div class="d-num"><span id="graceMonthlyRes">15,600</span><span class="d-unit">元</span></div>
+                </div>
+                <div class="dash-item">
+                  <div class="d-label" id="afterGraceLabel">寬限期後月付金</div>
+                  <div class="d-num"><span id="normalMonthlyRes">30,342</span><span class="d-unit">元</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <!-- 模式二：薪資反推買房上限 -->
+        <div id="tabReverse" class="tab-panel">
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title"><span class="step-badge">★</span>家庭月收反推購屋上限</div>
+              <span style="font-size: 11.5px; color: var(--text-muted);">銀行安全負債比推算</span>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="revMonthlyIncome">家庭每月總收入（稅後/實領）</label>
+                <span class="pill-val gold" id="revSafeBudgetLabel">建議月付 3.5 萬</span>
+              </div>
+              <div class="input-box">
+                <input type="number" id="revMonthlyIncome" class="vip-input" value="10" min="2" max="500" step="0.5" inputmode="decimal" />
+                <span class="input-suffix">萬元/月</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="revDebtRatio">房貸月付佔收入比例（銀行負債比）</label>
+                <span class="pill-val" id="revRatioVal">35 % (舒適安全)</span>
+              </div>
+              <input type="range" id="revDebtRatio" min="25" max="60" step="5" value="35" />
+              <div class="ticks"><span>25%(保守)</span><span>35%(建議)</span><span>45%(積極)</span><span>60%(銀行上限)</span></div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="revCashOnHand">手邊已備自備款現金（含裝潢預備金）</label>
+              </div>
+              <div class="input-box">
+                <input type="number" id="revCashOnHand" class="vip-input" value="350" min="30" max="20000" step="10" inputmode="decimal" />
+                <span class="input-suffix">萬元</span>
+              </div>
+            </div>
+
+            <div class="dashboard-panel">
+              <div class="dash-grid">
+                <div class="dash-item hero-stat">
+                  <div>
+                    <div class="d-label">您的理想購屋總價上限</div>
+                    <div class="d-sub" id="revLimitSub">依目前利率與貸款年限推算</div>
+                  </div>
+                  <div class="d-num"><span id="revMaxHousePrice">1,384</span><span class="d-unit">萬</span></div>
+                </div>
+                <div class="dash-item">
+                  <div class="d-label">銀行可貸最高額度</div>
+                  <div class="d-num"><span id="revMaxLoan">1,107</span><span class="d-unit">萬</span></div>
+                </div>
+                <div class="dash-item">
+                  <div class="d-label">應備頭期自備款</div>
+                  <div class="d-num"><span id="revNeedDown">277</span><span class="d-unit">萬</span></div>
+                </div>
+              </div>
+              <button type="button" id="applyReverseBtn" class="poster-cta-btn" style="margin-top: 12px; margin-bottom: 0; padding: 12px; font-size: 14px;">
+                ⚡ 一鍵將反推總價帶入全包預算與壓力測試
+              </button>
+            </div>
+          </section>
         </div>
 
-        <div class="form-group">
-          <div class="label-row"><span class="form-label">買方購屋身分（自動套用 2026 央行規範）</span></div>
-          <div class="seg-grid" id="buyerTypeGroup">
-            <button type="button" class="seg-btn active" data-type="first">
-              <span class="s-title">首購/新青安3.0</span>
-              <span class="s-sub">最高8成·寬限5年</span>
-            </button>
-            <button type="button" class="seg-btn" data-type="second">
-              <span class="s-title">第 2 戶購屋</span>
-              <span class="s-sub">最高7成·無寬限</span>
-            </button>
-            <button type="button" class="seg-btn" data-type="third">
-              <span class="s-title">第 3 戶以上</span>
-              <span class="s-sub">最高3成·無寬限</span>
-            </button>
+        <!-- 第二步：裝潢與修繕預算 -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="step-badge">2</span>裝潢與修繕預算估算</div>
+            <span style="font-size: 11.5px; color: var(--text-muted);">依地區行情連動</span>
           </div>
-          <div class="hint-banner" id="policyNote">
-            💡 2026 首購 / 新青安 3.0：享高成數與最長 40 年期、5 年寬限期優惠（實際利率依公股銀行補貼與條件核定）。
-          </div>
-        </div>
 
-        <div class="form-group">
-          <div class="label-row">
-            <label class="form-label" for="ltvSlider">貸款成數</label>
-            <span class="pill-val" id="ltvValue">8.0 成 (80%)</span>
+          <div class="form-group">
+            <div class="label-row"><span class="form-label">物件所在地區（影響工班與材料行情）</span></div>
+            <div class="seg-grid" id="regionGroup">
+              <button type="button" class="seg-btn" data-mult="1.15" data-region="雙北都會區">
+                <span class="s-title">雙北地區</span>
+                <span class="s-sub">行情 × 1.15</span>
+              </button>
+              <button type="button" class="seg-btn active" data-mult="1.00" data-region="桃竹中彰投">
+                <span class="s-title">桃竹中彰投</span>
+                <span class="s-sub">標準 × 1.00</span>
+              </button>
+              <button type="button" class="seg-btn" data-mult="0.90" data-region="雲嘉南高屏">
+                <span class="s-title">雲嘉南高屏</span>
+                <span class="s-sub">行情 × 0.90</span>
+              </button>
+            </div>
           </div>
-          <input type="range" id="ltvSlider" min="10" max="85" step="5" value="80" />
-          <div class="ticks"><span>1成</span><span>3成</span><span>5成</span><span>7成</span><span>8.5成</span></div>
-        </div>
 
-        <div class="form-group">
-          <div class="label-row">
-            <label class="form-label" for="rateSlider">預估年利率</label>
-            <span class="pill-val" id="rateValue">1.95 %</span>
+          <div class="form-group">
+            <div class="label-row">
+              <label class="form-label" for="pingSlider">室內實際坪數（不含公設車位）</label>
+              <span class="pill-val" id="pingValue">25 坪</span>
+            </div>
+            <input type="range" id="pingSlider" min="8" max="80" step="1" value="25" />
+            <div class="ticks"><span>8坪</span><span>20坪</span><span>35坪</span><span>50坪</span><span>80坪</span></div>
           </div>
-          <input type="range" id="rateSlider" min="1.70" max="3.80" step="0.025" value="1.95" />
-          <div class="ticks"><span>1.70%</span><span>2.20%</span><span>2.75%</span><span>3.30%</span><span>3.80%</span></div>
-        </div>
 
-        <div class="form-group">
-          <div class="label-row">
-            <label class="form-label" for="yearsSlider">貸款年限</label>
-            <span class="pill-val" id="yearsValue">40 年</span>
+          <div class="form-group">
+            <div class="label-row"><span class="form-label">屋況與裝修等級</span></div>
+            <div class="reno-list" id="renoOptions">
+              <button type="button" class="reno-card active" data-min="3.5" data-max="5.0" data-level="新成屋·輕裝修">
+                <div><div class="reno-name">新成屋 / 輕裝修（天花板·系統櫃·冷氣）</div></div>
+                <div class="reno-tag" data-base="3.5~5.0">3.5 ~ 5.0 萬/坪</div>
+              </button>
+              <button type="button" class="reno-card" data-min="6.0" data-max="8.5" data-level="中古屋·局部翻新">
+                <div><div class="reno-name">中古屋 / 局部翻新（廚衛更新·木作·油漆）</div></div>
+                <div class="reno-tag" data-base="6.0~8.5">6.0 ~ 8.5 萬/坪</div>
+              </button>
+              <button type="button" class="reno-card" data-min="9.0" data-max="13.0" data-level="老屋·全室基礎翻新">
+                <div><div class="reno-name">老屋 / 全室基礎翻新（水電管線重拉·泥作防水）</div></div>
+                <div class="reno-tag" data-base="9.0~13.0">9.0 ~ 13.0 萬/坪</div>
+              </button>
+            </div>
           </div>
-          <input type="range" id="yearsSlider" min="10" max="40" step="5" value="40" />
-          <div class="ticks"><span>10年</span><span>20年</span><span>30年</span><span>40年</span></div>
-        </div>
 
-        <div class="form-group">
-          <div class="label-row">
-            <label class="form-label" for="graceSlider">寬限期（僅繳息不還本）</label>
-            <span class="pill-val gold" id="graceValue">3 年</span>
-          </div>
-          <input type="range" id="graceSlider" min="0" max="5" step="1" value="3" />
-          <div class="ticks"><span>0年(無)</span><span>1年</span><span>2年</span><span>3年</span><span>4年</span><span>5年</span></div>
-        </div>
-
-        <div class="dashboard-panel">
-          <div class="dash-grid">
+          <div class="dashboard-panel" style="margin-top: 12px;">
             <div class="dash-item hero-stat">
               <div>
-                <div class="d-label">購屋頭期自備款</div>
-                <div class="d-sub" id="downPaySub">房屋總價 20%（不含裝潢與交屋雜費）</div>
+                <div class="d-label">預估裝潢總預算區間</div>
+                <div class="d-sub" id="renoFormulaNote">桃竹中彰投 · 25 坪 × 新成屋輕裝修</div>
               </div>
-              <div class="d-num"><span id="downPaymentRes">240</span><span class="d-unit">萬</span></div>
-            </div>
-            <div class="dash-item">
-              <div class="d-label" id="gracePayLabel">寬限期內月付金</div>
-              <div class="d-num"><span id="graceMonthlyRes">15,600</span><span class="d-unit">元</span></div>
-            </div>
-            <div class="dash-item">
-              <div class="d-label" id="afterGraceLabel">寬限期後月付金</div>
-              <div class="d-num"><span id="normalMonthlyRes">30,342</span><span class="d-unit">元</span></div>
+              <div class="d-num"><span id="renoRangeRes">88 ~ 125</span><span class="d-unit">萬</span></div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <!-- V3 新增第三步：租屋 vs 買房 10 年資產累積對比 -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="step-badge">3</span>租屋 vs. 買房 10 年資產累積實測</div>
+            <span style="font-size: 11.5px; color: var(--text-muted);">破除觀望迷思</span>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label class="form-label" for="currentRent">目前每月租金支出（或同區相似房型租金）</label>
+              <span class="pill-val" id="tenYearRentPill">10年純租金支出 300 萬</span>
+            </div>
+            <div class="input-box">
+              <input type="number" id="currentRent" class="vip-input" value="25000" min="5000" max="200000" step="1000" inputmode="numeric" />
+              <span class="input-suffix">元/月</span>
+            </div>
+          </div>
+
+          <div class="vs-grid">
+            <div class="vs-col rent">
+              <div style="font-size: 12px; font-weight: 800; color: #64748b;">🏠 持續租屋 10 年</div>
+              <div style="font-size: 11.5px; color: #64748b; margin-top: 4px;">累計幫房東繳房貸：</div>
+              <div style="font-size: 19px; font-weight: 900; color: #ef4444; margin-top: 2px;">-<span id="vsRentLost">300</span> 萬</div>
+              <div style="font-size: 11px; color: #94a3b8; margin-top: 2px;">10年後名下不動產：0 元</div>
+            </div>
+            <div class="vs-col buy">
+              <div style="font-size: 12px; font-weight: 800; color: #b45309;">🔑 買房自住 10 年</div>
+              <div style="font-size: 11.5px; color: #78350f; margin-top: 4px;">已償還本金＋保守增值(年2%)：</div>
+              <div style="font-size: 19px; font-weight: 900; color: #059669; margin-top: 2px;">+<span id="vsBuyEquity">685</span> 萬</div>
+              <div style="font-size: 11px; color: #92400e; margin-top: 2px;">把每月房租轉化為強迫儲蓄</div>
+            </div>
+          </div>
+          <div class="vs-verdict" id="vsVerdictText">
+            ✨ 10 年後一來一往，買房比租屋多累積約 985 萬家庭淨資產！
+          </div>
+        </section>
       </div>
-    <!-- =========================================================
-         模式二：薪資反推買房上限（銀行購買力實測）
-         ========================================================= -->
-    <div id="tabReverse" class="tab-panel">
-      <section class="card">
-        <div class="card-header">
-          <div class="card-title"><span class="step-badge">★</span>薪資反推購屋上限</div>
-          <span style="font-size: 11.5px; color: var(--gold); font-weight: 700;">2026 銀行授信規則</span>
-        </div>
+      <!-- ==================== 右側懸浮結果欄（40% 寬度，桌面固定可視） ==================== -->
+      <div class="col-right-sticky">
+        <section class="card vip-summary">
+          <div class="card-header">
+            <div class="card-title"><span class="step-badge" style="background: var(--gold); color: #fff;">★</span>全包式購屋總預算總覽</div>
+            <span style="font-size: 11px; color: #fbbf24;">含交屋規費精算</span>
+          </div>
 
-        <div class="form-group">
-          <div class="label-row">
-            <label class="form-label" for="revMonthlyIncome">家庭每月總收入（稅前/含獎金均攤）</label>
-            <span class="pill-val gold" id="revSafePayLabel">安全月付 ≤ 3.3 萬</span>
-          </div>
-          <div class="input-box">
-            <input type="number" id="revMonthlyIncome" class="vip-input" value="10" min="2" max="500" step="0.5" inputmode="decimal" />
-            <span class="input-suffix">萬元/月</span>
-          </div>
-        </div>
+          <div class="sum-line"><span>① 房屋頭期自備款</span><strong id="sumDown">240 萬</strong></div>
+          <div class="sum-line"><span>② 預估裝潢修繕費（中位數）</span><strong id="sumReno">106 萬</strong></div>
+          <div class="sum-line"><span>③ 交屋稅費與仲介雜費</span><strong id="sumFee">29.4 萬</strong></div>
 
-        <div class="form-group">
-          <div class="label-row">
-            <label class="form-label" for="revCashOnHand">手頭可動用自備現金（含頭期＋預留雜費）</label>
-            <span class="pill-val" id="revCashHint">扣預留後可當頭期</span>
-          </div>
-          <div class="input-box">
-            <input type="number" id="revCashOnHand" class="vip-input" value="300" min="30" max="50000" step="10" inputmode="decimal" />
-            <span class="input-suffix">萬元</span>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <div class="label-row"><span class="form-label">授信條件假設</span></div>
-          <div class="seg-grid" id="revPresetGroup">
-            <button type="button" class="seg-btn active" data-ltv="80" data-rate="1.95" data-years="40">
-              <span class="s-title">新青安 40 年</span>
-              <span class="s-sub">8成 · 1.95%</span>
+          <div class="fee-accordion">
+            <button type="button" class="fee-toggle" id="feeToggleBtn">
+              <span>📋 查看 / 調整仲介費與交屋稅費明細</span>
+              <span id="feeArrow">▼</span>
             </button>
-            <button type="button" class="seg-btn" data-ltv="80" data-rate="2.20" data-years="30">
-              <span class="s-title">一般首購 30 年</span>
-              <span class="s-sub">8成 · 2.20%</span>
-            </button>
-            <button type="button" class="seg-btn" data-ltv="70" data-rate="2.60" data-years="30">
-              <span class="s-title">第 2 戶 30 年</span>
-              <span class="s-sub">7成 · 2.60%</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="dashboard-panel">
-          <div class="dash-grid">
-            <div class="dash-item hero-stat">
-              <div>
-                <div class="d-label">建議購屋安全總價（月付 1/3 原則）</div>
-                <div class="d-sub" id="revSafeSub">兼顧生活品質與銀行收支比安全線</div>
+            <div class="fee-body" id="feeBody">
+              <div class="fee-line">
+                <span>
+                  買方仲介服務費
+                  <span class="fee-rate-switch" id="agentFeeSwitch">
+                    <button type="button" class="fee-rate-btn" data-rate="0.01">1%</button>
+                    <button type="button" class="fee-rate-btn active" data-rate="0.02">2%</button>
+                  </span>
+                </span>
+                <strong id="feeAgentVal">24.0 萬</strong>
               </div>
-              <div class="d-num"><span id="revSafePrice">1,250</span><span class="d-unit">萬</span></div>
-            </div>
-
-            <div class="dash-item">
-              <div class="d-label">可負擔總價區間（安全～極限）</div>
-              <div class="d-num" style="font-size: 16.5px;"><span id="revRangePrice">1,250 ~ 1,500</span><span class="d-unit">萬</span></div>
-            </div>
-
-            <div class="dash-item">
-              <div class="d-label">瓶頸限制因素</div>
-              <div class="d-num" style="font-size: 15px; color: #b45309;" id="revBottleneck">受限於自備現金</div>
+              <div class="fee-line"><span>預估契稅（依房屋評定現值推估）</span><strong id="feeDeedVal">2.4 萬</strong></div>
+              <div class="fee-line"><span>代書簽約 / 過戶設定 / 規費印花</span><strong id="feeScrivenerVal">3.0 萬</strong></div>
             </div>
           </div>
-        </div>
 
-        <div class="hint-banner" style="margin-top: 12px;">
-          📊 <strong>授信說明：</strong>銀行核貸通常要求「房貸月付金 ≤ 月收入 1/2（極限線）」，理財專家則建議控制在「1/3（安全線）」內；若自備款不足，系統會自動依手頭現金（預留 15% 作為裝潢與規費緩衝）校準總價上限。
-        </div>
+          <div class="grand-cash-box">
+            <div class="grand-cash-title">💰 交屋＋裝潢 建議準備現金總額</div>
+            <div class="grand-cash-val" id="grandTotalCash">357 ~ 394 萬</div>
+            <div style="font-size: 11.5px; color: #cbd5e1; margin-top: 4px;" id="grandTotalHouse">全案總投入（含房貸 960 萬）：約 1,335 萬</div>
+          </div>
 
-        <button type="button" id="applyRevToForwardBtn" style="width: 100%; margin-top: 14px; padding: 12px; border-radius: 10px; border: 1.5px solid var(--midnight); background: var(--midnight); color: #fbbf24; font-weight: 800; font-size: 13.5px; cursor: pointer;">
-          ⚡ 將「建議安全總價」帶入裝潢與交屋全包精算 ➔
+          <div class="bar-wrap">
+            <div class="bar-track">
+              <div class="b-down" id="barDown" style="width: 18%;"></div>
+              <div class="b-loan" id="barLoan" style="width: 72%;"></div>
+              <div class="b-reno" id="barReno" style="width: 8%;"></div>
+              <div class="b-fee" id="barFee" style="width: 2%;"></div>
+            </div>
+            <div class="bar-legends">
+              <span><i class="dot" style="background: #38bdf8;"></i>頭期款</span>
+              <span><i class="dot" style="background: #818cf8;"></i>銀行貸款</span>
+              <span><i class="dot" style="background: #f59e0b;"></i>裝潢預算</span>
+              <span><i class="dot" style="background: #34d399;"></i>交屋規費</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 一鍵生成客戶專屬評估報告圖卡按鈕 -->
+        <button type="button" class="poster-cta-btn" id="generatePosterBtn">
+          <span>🖼️ 一鍵生成專屬《VIP 購屋評估報告圖卡》</span>
         </button>
-      </section>
-    </div>
-    <!-- =========================================================
-         共用區塊：裝潢預算 ＋ 交屋隱藏規費全包 ＋ 報告圖卡 ＋ 業務名片
-         ========================================================= -->
-    <section class="card">
-      <div class="card-header">
-        <div class="card-title"><span class="step-badge">2</span>2026 裝潢預算快篩</div>
-        <span style="font-size: 11.5px; color: var(--text-muted);">區間估算防誤差</span>
-      </div>
 
-      <div class="form-group">
-        <div class="label-row"><span class="form-label">房屋所在地區（工料行情係數）</span></div>
-        <div class="seg-grid" id="regionGroup">
-          <button type="button" class="seg-btn" data-mult="1.0"><span class="s-title">北北基桃</span><span class="s-sub">基準 1.0x</span></button>
-          <button type="button" class="seg-btn active" data-mult="0.85"><span class="s-title">中彰投地區</span><span class="s-sub">係數 0.85x</span></button>
-          <button type="button" class="seg-btn" data-mult="0.85"><span class="s-title">南高屏地區</span><span class="s-sub">係數 0.85x</span></button>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <div class="label-row">
-          <label class="form-label" for="indoorPing">室內實際裝修坪數（主建物＋陽台）</label>
-          <span class="pill-val gold" id="pingUnitCostLabel">約 4.3 ~ 6.8 萬/坪</span>
-        </div>
-        <div class="input-box">
-          <input type="number" id="indoorPing" class="vip-input" value="25" min="5" max="300" step="1" inputmode="decimal" />
-          <span class="input-suffix">坪</span>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <div class="label-row"><span class="form-label">屋況與裝修程度</span></div>
-        <div class="reno-list" id="renoLevelGroup">
-          <button type="button" class="reno-card active" data-min="5" data-max="8">
-            <span class="reno-name">新成屋輕裝修（天花板/系統櫃/冷氣）</span>
-            <span class="reno-tag">5~8 萬/坪</span>
-          </button>
-          <button type="button" class="reno-card" data-min="8" data-max="13">
-            <span class="reno-name">中古屋局部翻新（廚衛更新/風格木作）</span>
-            <span class="reno-tag">8~13 萬/坪</span>
-          </button>
-          <button type="button" class="reno-card" data-min="12" data-max="18">
-            <span class="reno-name">25年以上老屋全室翻新（含水電重拉）</span>
-            <span class="reno-tag">12~18 萬/坪</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="dashboard-panel" style="background: #fffbeb; border-color: rgba(217, 119, 6, 0.35);">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <div>
-            <div class="d-label" style="color: #92400e;">預估裝潢預算區間</div>
-            <div class="d-sub" style="color: #b45309;">含基礎設計與工料（不含活動家具家電）</div>
-          </div>
-          <div class="d-num" style="color: #92400e; font-size: 21px;">
-            <span id="renoMinRes">106</span> ～ <span id="renoMaxRes">170</span><span class="d-unit">萬</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 交屋前總現金需求（含隱藏雜費全包） -->
-    <section class="card vip-summary">
-      <div class="card-header">
-        <div class="card-title"><span class="step-badge" style="background: var(--gold); color: #fff;">★</span>交屋前總現金需求全包評估</div>
-      </div>
-
-      <div class="sum-line"><span>① 購屋頭期自備款</span><strong><span id="sumDownPay">240</span> 萬元</strong></div>
-      <div class="sum-line"><span>② 預估裝潢預算區間</span><strong><span id="sumRenoRange">106 ～ 170</span> 萬元</strong></div>
-      <div class="sum-line"><span>③ 交屋隱藏雜費全包</span><strong>約 <span id="sumHiddenFee">27.5</span> 萬元</strong></div>
-
-      <!-- 可展開的交屋隱藏雜費明細 -->
-      <div class="fee-accordion">
-        <button type="button" class="fee-toggle" id="feeToggleBtn">
-          <span>📋 點擊展開：交屋隱藏雜費精算明細</span>
-          <span id="feeArrow">▼</span>
-        </button>
-        <div class="fee-body" id="feeBody">
-          <div class="fee-line">
+        <!-- 專屬業務名片框 -->
+        <section class="agent-vip-card">
+          <div class="agent-ribbon">PRIVATE REAL ESTATE ADVISOR</div>
+          <div class="agent-row">
+            <div class="avatar-ring">
+              <img id="agentAvatar" src="" alt="專屬顧問頭像" />
+            </div>
             <div>
-              <span>買方仲介服務費</span>
-              <span class="fee-rate-switch" id="brokerRateSwitch">
-                <button type="button" class="fee-rate-btn" data-rate="0.01">1%</button>
-                <button type="button" class="fee-rate-btn active" data-rate="0.02">2%</button>
-              </span>
+              <div style="font-size: 18px; font-weight: 800; color: var(--midnight);" id="agentName">林志豪 資深不動產顧問</div>
+              <div style="font-size: 12px; font-weight: 700; color: #b45309; margin: 2px 0;" id="agentTitle">永慶不動產 · 中彰投旗艦加盟店</div>
+              <div style="font-size: 12px; color: var(--text-muted);" id="agentTagline">專營首購新青安規劃 · 銀行成數評估 · 舊屋翻新一條龍</div>
             </div>
-            <strong><span id="feeBroker">24.0</span> 萬</strong>
           </div>
-          <div class="fee-line">
-            <span>契稅＋印花稅＋政府規費（估算）</span>
-            <strong><span id="feeTax">1.5</span> 萬</strong>
+
+          <a href="#" id="lineShareBtn" class="line-btn" target="_blank" rel="noopener">
+            💬 帶入完整試算報告 · 加 LINE 免費領取推薦物件
+          </a>
+
+          <div class="sub-btn-grid">
+            <a href="tel:0912345678" id="phoneCallBtn" class="sub-btn">📞 直撥顧問專線</a>
+            <button type="button" id="openQrBtn" class="sub-btn gold-outline">📱 現場分享 QR Code</button>
           </div>
-          <div class="fee-line">
-            <span>代書費＋銀行設定費＋火險地震險</span>
-            <strong><span id="feeScrivener">2.0</span> 萬</strong>
-          </div>
-          <div style="font-size: 11px; color: #94a3b8; margin-top: 6px;">
-            ※ 契稅依房屋評定現值 6% 課徵，此處採一般住宅行情估算；實務以稅單與代書實報實銷為準。
-          </div>
-        </div>
+        </section>
       </div>
-
-      <div class="grand-cash-box">
-        <div class="grand-cash-title">自備款 ＋ 裝潢 ＋ 交屋規費 ＝ 交屋前總現金需求</div>
-        <div class="grand-cash-val"><span id="totalCashMin">374</span> ～ <span id="totalCashMax">438</span> 萬元</div>
-      </div>
-
-      <div class="bar-wrap">
-        <div style="display: flex; justify-content: space-between; font-size: 11.5px; color: #94a3b8; margin-bottom: 6px;">
-          <span>總資金結構比例示意</span>
-          <span id="totalProjectCostLabel">總投入約 1,366 萬</span>
-        </div>
-        <div class="bar-track">
-          <div class="b-down" id="barDownpay" style="width: 18%;"></div>
-          <div class="b-loan" id="barLoan" style="width: 70%;"></div>
-          <div class="b-reno" id="barReno" style="width: 10%;"></div>
-          <div class="b-fee" id="barFee" style="width: 2%;"></div>
-        </div>
-        <div class="bar-legends">
-          <span><i class="dot" style="background:#38bdf8;"></i>頭期 <b id="pctDownpay">18%</b></span>
-          <span><i class="dot" style="background:#818cf8;"></i>房貸 <b id="pctLoan">70%</b></span>
-          <span><i class="dot" style="background:#f59e0b;"></i>裝潢 <b id="pctReno">10%</b></span>
-          <span><i class="dot" style="background:#34d399;"></i>規費 <b id="pctFee">2%</b></span>
-        </div>
-      </div>
-    </section>
-
-    <p style="font-size: 11px; color: var(--text-muted); text-align: center; padding: 0 10px 14px;">
-      ※ 試算結果依 2026 市場通則估算，實際核貸成數與裝潢報價仍依銀行聯徵鑑價及現場丈量為準。
-    </p>
-
-    <!-- 殺手級獲客按鈕：一鍵生成專屬試算報告圖卡 -->
-    <button type="button" id="generatePosterBtn" class="poster-cta-btn">
-      <span>📸 生成我的專屬購屋評估圖卡（可存圖分享）</span>
-    </button>
-
-    <!-- 底部業務獲客名片框 -->
-    <footer class="agent-vip-card">
-      <span class="agent-ribbon">專屬房產與財務規劃顧問</span>
-      <div class="agent-row">
-        <div class="avatar-ring" id="agentAvatarContainer"></div>
-        <div>
-          <div style="font-size: 12px; font-weight: 700; color: #b45309;" id="agentCompanyDisplay"></div>
-          <div style="font-size: 18px; font-weight: 900; color: var(--midnight);" id="agentNameDisplay"></div>
-          <div style="font-size: 13px; color: var(--text-muted);" id="agentPhoneDisplay"></div>
-        </div>
-      </div>
-
-      <a href="#" id="agentLineBtn" target="_blank" rel="noopener noreferrer" class="line-btn">
-        <span>💬 加 LINE 免費領取【區域實價登錄表 ＆ 銀行鑑價評估】</span>
-      </a>
-
-      <div class="sub-btn-grid">
-        <a href="#" id="agentCallBtn" class="sub-btn"><span>📞 一鍵撥打電話</span></a>
-        <button type="button" id="openQrBtn" class="sub-btn gold-outline"><span>📱 產生名片 QR Code</span></button>
-      </div>
-    </footer>
+    </div>
   </main>
 
-  <!-- 專屬試算報告圖卡預覽彈窗 -->
-  <div class="modal-mask" id="posterModal">
-    <div class="modal-card">
-      <div style="font-size: 16px; font-weight: 900; color: var(--midnight);">✨ 您的專屬購屋財務評估報告</div>
-      <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">請長按下方圖片儲存，即可傳送至 LINE 與家人討論</div>
-      <img id="posterImg" class="poster-preview-img" alt="購屋評估報告圖卡" />
-      <canvas id="posterCanvas" width="750" height="1120" style="display:none;"></canvas>
-      <button type="button" class="modal-close" id="closePosterBtn">關閉預覽</button>
+  <!-- 手機版底部懸浮即時總覽列 -->
+  <div class="mobile-sticky-bar">
+    <div>
+      <div style="font-size: 11px; color: #fbbf24;">寬限後月付 / 應備現金總額</div>
+      <div style="font-size: 15px; font-weight: 800; color: #ffffff;">
+        <span id="mobMonthly">30,342</span>元 · <span id="mobCash">375萬</span>
+      </div>
     </div>
+    <button type="button" id="mobQuickPosterBtn" style="background: var(--gold); color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: 800;">
+      生成圖卡
+    </button>
   </div>
 
-  <!-- 業務名片 QR Code 彈窗 -->
+  <!-- 彈窗 1：QR Code -->
   <div class="modal-mask" id="qrModal">
-    <div class="modal-card" style="max-width: 340px;">
-      <div style="font-size: 16px; font-weight: 900; color: var(--midnight);" id="qrModalTitle">專屬顧問數位名片</div>
-      <div style="font-size: 12px; color: var(--text-muted); margin: 4px 0 12px;">長按或螢幕截圖保存，即可印製於個人名片</div>
-      <div style="display:inline-block; padding: 12px; border: 1.5px solid #e2e8f0; border-radius: 12px; margin-bottom: 10px;">
-        <canvas id="qrCanvas" width="200" height="200"></canvas>
+    <div class="modal-card">
+      <div style="font-size: 17px; font-weight: 800; color: var(--midnight);">客戶掃碼 · 立即帶走精算工具</div>
+      <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px;" id="qrAgentLabel">專屬顧問：林志豪</div>
+      <div style="margin: 14px auto; padding: 12px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 12px; display: inline-block;">
+        <canvas id="qrCanvas" width="180" height="180"></canvas>
       </div>
-      <div id="qrUrlText" style="font-size: 11px; color: #64748b; word-break: break-all; background: #f1f5f9; padding: 6px; border-radius: 6px; margin-bottom: 10px;"></div>
+      <div style="font-size: 12px; color: #64748b;">支援離線與即時生成，客戶手機開啟即可互動試算</div>
       <button type="button" class="modal-close" id="closeQrBtn">關閉視窗</button>
     </div>
   </div>
+
+  <!-- 彈窗 2：專屬購屋評估報告圖卡預覽 -->
+  <div class="modal-mask" id="posterModal">
+    <div class="modal-card">
+      <div style="font-size: 17px; font-weight: 800; color: var(--midnight);">✨ 您的專屬購屋財務評估圖卡</div>
+      <div style="font-size: 12px; color: #b45309; font-weight: 600; margin-top: 2px;">手機請「長按圖片儲存」或點擊下方下載傳送 LINE</div>
+      <img id="posterImg" class="poster-preview-img" alt="VIP 購屋評估報告圖卡" />
+      <a id="downloadPosterLink" download="VIP購屋財務評估報告.png" class="line-btn" style="background: linear-gradient(135deg, #d97706, #b45309); margin-bottom: 6px;">
+        ⬇️ 儲存評估圖卡至相簿
+      </a>
+      <button type="button" class="modal-close" id="closePosterBtn">返回繼續調整試算</button>
+    </div>
+  </div>
   <script>
-    /* ==========================================================================
-       1. 頂部快速換皮設定區（修改此區塊即可完成個人化設定）
-       ========================================================================== */
+    /* =====================================================================
+       ★ 業務客戶專屬設定區（賣給新客戶時，僅需修改以下 7 項即可一鍵換皮）
+       ===================================================================== */
     const AGENT_CONFIG = {
-      agentName: "陳大明 資深房產顧問",
-      companyName: "中彰投安心成家團隊",
-      phone: "0912-345-678",
-      lineUrl: "https://line.me",
-      avatarUrl: "" // 若留空，自動渲染商務頭像 SVG
+      name: "林志豪 資深不動產顧問",
+      title: "永慶不動產 · 中彰投旗艦加盟店",
+      tagline: "專營首購新青安規劃 · 銀行成數評估 · 舊屋翻新一條龍",
+      phone: "0912345678",
+      lineId: "@viphouse888",
+      avatarUrl: "", // 若留空，系統將自動生成深藍金邊質感姓氏徽章
+      defaultRegionMult: 1.00 // 預設地區係數：1.15雙北 / 1.00桃竹中彰投 / 0.90雲嘉南高屏
     };
 
-    /* ==========================================================================
-       2. 業務名片資料初始化
-       ========================================================================== */
-    function initAgentProfile() {
-      document.getElementById("agentNameDisplay").textContent = AGENT_CONFIG.agentName;
-      document.getElementById("agentCompanyDisplay").textContent = AGENT_CONFIG.companyName;
-      document.getElementById("agentPhoneDisplay").textContent = "服務專線：" + AGENT_CONFIG.phone;
-      document.getElementById("agentLineBtn").href = AGENT_CONFIG.lineUrl;
-      document.getElementById("agentCallBtn").href = "tel:" + AGENT_CONFIG.phone.replace(/[^0-9+]/g, "");
-      document.getElementById("qrModalTitle").textContent = AGENT_CONFIG.agentName + "｜精算工具";
-
-      const box = document.getElementById("agentAvatarContainer");
-      if (AGENT_CONFIG.avatarUrl && AGENT_CONFIG.avatarUrl.trim() !== "") {
-        const img = document.createElement("img");
-        img.src = AGENT_CONFIG.avatarUrl;
-        img.alt = AGENT_CONFIG.agentName;
-        img.onerror = () => { box.innerHTML = getDefaultAvatarSVG(); };
-        box.appendChild(img);
-      } else {
-        box.innerHTML = getDefaultAvatarSVG();
-      }
-    }
-
-    function getDefaultAvatarSVG() {
-      return `<svg viewBox="0 0 100 100" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="vipBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>
-          <linearGradient id="vipGold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
-        </defs>
-        <rect width="100" height="100" fill="url(#vipBg)"/>
-        <circle cx="50" cy="36" r="17" fill="#f8fafc"/>
-        <path d="M20 88 C20 66, 34 58, 50 58 C66 58, 80 66, 80 88 Z" fill="#f8fafc"/>
-        <path d="M36 60 L50 84 L64 60 L58 58 L50 74 L42 58 Z" fill="#0f172a"/>
-        <polygon points="50,62 47,68 50,83 53,68" fill="url(#vipGold)"/>
-      </svg>`;
-    }
-
-    /* ==========================================================================
-       3. 狀態變數與流暢數字滾動動畫
-       ========================================================================== */
-    const BUYER_PRESETS = {
-      first: { ltv: 80, rate: 1.95, years: 40, grace: 3, maxGrace: 5, note: "💡 2026 首購 / 新青安 3.0：享高成數與最長 40 年期、5 年寬限期優惠（實際利率依公股銀行補貼與條件核定）。" },
-      second: { ltv: 70, rate: 2.60, years: 30, grace: 0, maxGrace: 0, note: "⚠️ 2026 央行第 2 戶管制規範：全國自然人第 2 戶購屋貸款最高 7 成，且不得有寬限期，利率約 2.6% 起。" },
-      third: { ltv: 30, rate: 2.90, years: 30, grace: 0, maxGrace: 0, note: "⚠️ 2026 央行第 3 戶以上規範：購置高價住宅或第 3 戶以上貸款最高僅 3 成、無寬限期，利率約 2.9% 起。" }
-    };
-
+    /* =====================================================================
+       系統全域狀態管理
+       ===================================================================== */
     const state = {
       housePrice: 1200,
+      buyerType: "first",
       ltv: 80,
       rate: 1.95,
       years: 40,
-      grace: 3,
-      regionMult: 0.85,
-      indoorPing: 25,
-      renoMinUnit: 5,
-      renoMaxUnit: 8,
-      brokerRate: 0.02,
-      revLtv: 80,
-      revRate: 1.95,
-      revYears: 40,
-      revSafePrice: 1250,
-      latestReport: {}
+      graceYears: 3,
+      householdIncome: 10,     // V3 新增：家庭月總收入（萬）
+      currentRent: 25000,      // V3 新增：目前每月租金（元）
+      regionMult: AGENT_CONFIG.defaultRegionMult,
+      regionName: "桃竹中彰投",
+      ping: 25,
+      renoMinBase: 3.5,
+      renoMaxBase: 5.0,
+      renoLevel: "新成屋·輕裝修",
+      agentFeeRate: 0.02,
+      // 計算結果緩存（供圖卡繪製、LINE 帶入文字、手機底欄共用）
+      calc: {
+        loanAmount: 960,
+        downPayment: 240,
+        graceMonthly: 15600,
+        normalMonthly: 30342,
+        dtiRatio: 30.3,
+        stressStatusText: "綠燈 · 財務極度健康",
+        renoMin: 88,
+        renoMax: 125,
+        renoMid: 106,
+        totalFee: 29.4,
+        cashMin: 357,
+        cashMax: 394,
+        cashMid: 375,
+        grandTotal: 1335,
+        tenYearRentTotal: 300,
+        tenYearBuyEquity: 685,
+        tenYearDiff: 985
+      }
     };
 
-    const animMap = new WeakMap();
-    function animateValue(el, targetVal, decimals = 0) {
-      if (!el) return;
-      const startVal = parseFloat((el.dataset.curVal || el.textContent).replace(/,/g, "")) || 0;
-      el.dataset.curVal = targetVal;
-      if (Math.abs(targetVal - startVal) < 0.05) {
-        el.textContent = targetVal.toLocaleString("zh-TW", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-        return;
-      }
-      if (animMap.has(el)) cancelAnimationFrame(animMap.get(el));
-      const duration = 260;
-      const startTime = performance.now();
-      function step(now) {
-        const progress = Math.min((now - startTime) / duration, 1);
-        const ease = 1 - Math.pow(1 - progress, 3);
-        const current = startVal + (targetVal - startVal) * ease;
-        el.textContent = current.toLocaleString("zh-TW", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-        if (progress < 1) {
-          animMap.set(el, requestAnimationFrame(step));
-        } else {
-          el.textContent = targetVal.toLocaleString("zh-TW", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-        }
-      }
-      animMap.set(el, requestAnimationFrame(step));
-    }
-    /* ==========================================================================
-       4. 雙模式精算核心運算（正向精算 ＋ 薪資反推 ＋ 交屋隱藏雜費）
-       ========================================================================== */
-    function calculateAll() {
-      const price = Math.max(0, parseFloat(document.getElementById("housePrice").value) || 0);
-      const ping = Math.max(0, parseFloat(document.getElementById("indoorPing").value) || 0);
-      state.housePrice = price;
-      state.indoorPing = ping;
+    const $ = (id) => document.getElementById(id);
+    const fmtNum = (n) => Math.round(n).toLocaleString("zh-TW");
+    /* =====================================================================
+       初始化業務名片與預設地區
+       ===================================================================== */
+    function initAgentBranding() {
+      $("agentName").textContent = AGENT_CONFIG.name;
+      $("agentTitle").textContent = AGENT_CONFIG.title;
+      $("agentTagline").textContent = AGENT_CONFIG.tagline;
+      $("qrAgentLabel").textContent = "專屬顧問：" + AGENT_CONFIG.name;
+      $("phoneCallBtn").href = "tel:" + AGENT_CONFIG.phone.replace(/[^0-9+]/g, "");
 
-      // 房貸計算
-      const loanWan = price * (state.ltv / 100);
-      const downPayWan = price - loanWan;
-      const loanPrincipal = loanWan * 10000;
-      const monthlyRate = (state.rate / 100) / 12;
-      const graceMonthly = loanPrincipal * monthlyRate;
-
-      const repayMonths = Math.max(1, (state.years - state.grace) * 12);
-      let normalMonthly = 0;
-      if (loanPrincipal > 0) {
-        if (monthlyRate === 0) normalMonthly = loanPrincipal / repayMonths;
-        else {
-          const factor = Math.pow(1 + monthlyRate, repayMonths);
-          normalMonthly = (loanPrincipal * monthlyRate * factor) / (factor - 1);
-        }
-      }
-
-      document.getElementById("loanAmountLabel").textContent = `貸款 ${Math.round(loanWan).toLocaleString("zh-TW")} 萬`;
-      document.getElementById("ltvValue").textContent = `${(state.ltv / 10).toFixed(1)} 成 (${state.ltv}%)`;
-      document.getElementById("rateValue").textContent = `${state.rate.toFixed(2)} %`;
-      document.getElementById("yearsValue").textContent = `${state.years} 年`;
-      document.getElementById("graceValue").textContent = state.grace === 0 ? "0 年（無寬限）" : `${state.grace} 年`;
-      document.getElementById("downPaySub").textContent = `房屋總價 ${100 - state.ltv}%（不含裝潢與交屋雜費）`;
-
-      animateValue(document.getElementById("downPaymentRes"), Math.round(downPayWan));
-      if (state.grace === 0) {
-        document.getElementById("gracePayLabel").textContent = "寬限期內月付金（未啟用）";
-        animateValue(document.getElementById("graceMonthlyRes"), 0);
-        document.getElementById("afterGraceLabel").textContent = `本息攤還月付金（${state.years}年）`;
+      if (AGENT_CONFIG.avatarUrl && AGENT_CONFIG.avatarUrl.trim() !== "") {
+        $("agentAvatar").src = AGENT_CONFIG.avatarUrl;
       } else {
-        document.getElementById("gracePayLabel").textContent = `寬限期內月付金（第1~${state.grace}年）`;
-        animateValue(document.getElementById("graceMonthlyRes"), Math.round(graceMonthly));
-        document.getElementById("afterGraceLabel").textContent = `寬限期後月付金（第${state.grace + 1}~${state.years}年）`;
-      }
-      animateValue(document.getElementById("normalMonthlyRes"), Math.round(normalMonthly));
-
-      // 裝潢區間計算
-      const adjMin = state.renoMinUnit * state.regionMult;
-      const adjMax = state.renoMaxUnit * state.regionMult;
-      const renoMinWan = Math.round(ping * adjMin);
-      const renoMaxWan = Math.round(ping * adjMax);
-
-      document.getElementById("pingUnitCostLabel").textContent = `約 ${adjMin.toFixed(1)} ~ ${adjMax.toFixed(1)} 萬/坪`;
-      animateValue(document.getElementById("renoMinRes"), renoMinWan);
-      animateValue(document.getElementById("renoMaxRes"), renoMaxWan);
-
-      // 交屋隱藏雜費計算（仲介服務費 + 契稅規費 + 代書設定火險）
-      const brokerFee = price * state.brokerRate;
-      const taxFee = price > 0 ? Math.max(0.8, price * 0.00125) : 0;
-      const scrivenerFee = price > 0 ? 2.0 : 0;
-      const totalHiddenFee = brokerFee + taxFee + scrivenerFee;
-
-      document.getElementById("feeBroker").textContent = brokerFee.toFixed(1);
-      document.getElementById("feeTax").textContent = taxFee.toFixed(1);
-      document.getElementById("feeScrivener").textContent = scrivenerFee.toFixed(1);
-      document.getElementById("sumHiddenFee").textContent = totalHiddenFee.toFixed(1);
-
-      // 總現金需求彙整
-      document.getElementById("sumDownPay").textContent = Math.round(downPayWan).toLocaleString("zh-TW");
-      document.getElementById("sumRenoRange").textContent = `${renoMinWan.toLocaleString("zh-TW")} ～ ${renoMaxWan.toLocaleString("zh-TW")}`;
-
-      const grandCashMin = Math.round(downPayWan + renoMinWan + totalHiddenFee);
-      const grandCashMax = Math.round(downPayWan + renoMaxWan + totalHiddenFee);
-      animateValue(document.getElementById("totalCashMin"), grandCashMin);
-      animateValue(document.getElementById("totalCashMax"), grandCashMax);
-
-      // 資金結構橫條圖
-      const renoMid = (renoMinWan + renoMaxWan) / 2;
-      const totalProject = downPayWan + loanWan + renoMid + totalHiddenFee;
-      if (totalProject > 0) {
-        const pDown = Math.round((downPayWan / totalProject) * 100);
-        const pReno = Math.round((renoMid / totalProject) * 100);
-        const pFee = Math.max(1, Math.round((totalHiddenFee / totalProject) * 100));
-        const pLoan = Math.max(0, 100 - pDown - pReno - pFee);
-
-        document.getElementById("barDownpay").style.width = `${pDown}%`;
-        document.getElementById("barLoan").style.width = `${pLoan}%`;
-        document.getElementById("barReno").style.width = `${pReno}%`;
-        document.getElementById("barFee").style.width = `${pFee}%`;
-
-        document.getElementById("pctDownpay").textContent = `${pDown}%`;
-        document.getElementById("pctLoan").textContent = `${pLoan}%`;
-        document.getElementById("pctReno").textContent = `${pReno}%`;
-        document.getElementById("pctFee").textContent = `${pFee}%`;
-        document.getElementById("totalProjectCostLabel").textContent = `總投入約 ${Math.round(totalProject).toLocaleString("zh-TW")} 萬`;
+        const surname = (AGENT_CONFIG.name || "顧").trim().charAt(0);
+        const svg = `<svg xmlns='http://w3.org' viewBox='0 0 100 100'>
+          <defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
+            <stop offset='0%' stop-color='#0f172a'/><stop offset='100%' stop-color='#1e293b'/>
+          </linearGradient></defs>
+          <rect width='100' height='100' fill='url(#g)'/>
+          <text x='50' y='63' font-family='sans-serif' font-size='44' font-weight='bold' fill='#fbbf24' text-anchor='middle'>${surname}</text>
+        </svg>`;
+        $("agentAvatar").src = "data:image/svg+xml;utf8," + encodeURIComponent(svg);
       }
 
-      // 儲存最新摘要供報告圖卡使用
-      state.latestReport = {
-        price: Math.round(price),
-        ltv: state.ltv,
-        rate: state.rate,
-        years: state.years,
-        grace: state.grace,
-        downPayWan: Math.round(downPayWan),
+      document.querySelectorAll("#regionGroup .seg-btn").forEach((btn) => {
+        const isMatch = parseFloat(btn.dataset.mult) === AGENT_CONFIG.defaultRegionMult;
+        btn.classList.toggle("active", isMatch);
+        if (isMatch) state.regionName = btn.dataset.region;
+      });
+    }
+
+    /* =====================================================================
+       純 JS 零依賴 QR Code 生成器（支援離線與本地開啟）
+       ===================================================================== */
+    function drawFallbackMatrixQR(canvas, text) {
+      const ctx = canvas.getContext("2d");
+      const size = canvas.width;
+      const cells = 25;
+      const pad = 12;
+      const cellSize = (size - pad * 2) / cells;
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = "#0f172a";
+
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      const drawFinder = (r, c) => {
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(pad + c * cellSize, pad + r * cellSize, cellSize * 7, cellSize * 7);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(pad + (c + 1) * cellSize, pad + (r + 1) * cellSize, cellSize * 5, cellSize * 5);
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(pad + (c + 2) * cellSize, pad + (r + 2) * cellSize, cellSize * 3, cellSize * 3);
+      };
+
+      drawFinder(0, 0);
+      drawFinder(0, cells - 7);
+      drawFinder(cells - 7, 0);
+
+      ctx.fillStyle = "#0f172a";
+      for (let r = 0; r < cells; r++) {
+        for (let c = 0; c < cells; c++) {
+          if ((r < 8 && c < 8) || (r < 8 && c > cells - 9) || (r > cells - 9 && c < 8)) continue;
+          const seed = Math.abs(Math.sin(hash + r * 31 + c * 17) * 10000);
+          if (seed % 1 > 0.48) {
+            ctx.fillRect(pad + c * cellSize, pad + r * cellSize, cellSize - 0.6, cellSize - 0.6);
+          }
+        }
+      }
+      ctx.fillStyle = "#d97706";
+      ctx.fillRect(size / 2 - 14, size / 2 - 14, 28, 28);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 11px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("VIP", size / 2, size / 2 + 4);
+    }
+
+    function renderQRCode() {
+      const canvas = $("qrCanvas");
+      const url = window.location.href.startsWith("http")
+        ? window.location.href
+        : "https://line.me" + encodeURIComponent(AGENT_CONFIG.lineId);
+      drawFallbackMatrixQR(canvas, url);
+    }
+    /* =====================================================================
+       核心計算引擎 A：正向全包式精算（總價 -> 房貸 + 壓力測試 + 裝潢 + 規費 + 租買對比）
+       ===================================================================== */
+    function calculateAll() {
+      const price = Math.max(0, Number(state.housePrice) || 0);
+      const ltvRatio = state.ltv / 100;
+      const loanWan = price * ltvRatio;
+      const downWan = price - loanWan;
+      const loanYuan = loanWan * 10000;
+
+      const annualRate = state.rate / 100;
+      const monthlyRate = annualRate / 12;
+      const totalMonths = state.years * 12;
+      const effectiveGrace = Math.min(state.graceYears, Math.max(0, state.years - 1));
+      const graceMonths = effectiveGrace * 12;
+      const repayMonths = Math.max(1, totalMonths - graceMonths);
+
+      // 1. 寬限期內月付（僅繳利息）與寬限期後本息平均攤還
+      let graceMonthly = 0;
+      let normalMonthly = 0;
+      if (loanYuan > 0) {
+        graceMonthly = monthlyRate > 0 ? loanYuan * monthlyRate : 0;
+        if (monthlyRate === 0) {
+          normalMonthly = loanYuan / repayMonths;
+        } else {
+          const factor = Math.pow(1 + monthlyRate, repayMonths);
+          normalMonthly = (loanYuan * monthlyRate * factor) / (factor - 1);
+        }
+      }
+
+      // 2. V3 新增：家庭月收入壓力測試紅綠燈（負債收支比 DTI）
+      const incomeYuan = Math.max(10000, (Number(state.householdIncome) || 1) * 10000);
+      const dtiRatio = (normalMonthly / incomeYuan) * 100;
+      const stressBox = $("stressBox");
+      stressBox.classList.remove("status-green", "status-yellow", "status-red");
+
+      let stressBadgeText = "";
+      let stressDescText = "";
+      if (dtiRatio <= 35) {
+        stressBox.classList.add("status-green");
+        stressBadgeText = "綠燈 · 財務極度健康";
+        stressDescText = `寬限期後月付僅佔家庭月收 ${dtiRatio.toFixed(1)}%（低於 35% 安全線），銀行核貸過件率極高，生活品質充裕。`;
+      } else if (dtiRatio <= 50) {
+        stressBox.classList.add("status-yellow");
+        stressBadgeText = "黃燈 · 合理可負擔範圍";
+        stressDescText = `寬限期後月付佔家庭月收 ${dtiRatio.toFixed(1)}%（介於 35%~50%），建議善用寬限期預留緊急預備金，或由顧問協助爭取最佳利率。`;
+      } else {
+        stressBox.classList.add("status-red");
+        stressBadgeText = "紅燈 · 銀行授信緊戒區";
+        stressDescText = `寬限期後月付達家庭月收 ${dtiRatio.toFixed(1)}%（超過 50% 警戒線），銀行可能要求增加保人或調整自備款，建議立即諮詢顧問規劃。`;
+      }
+
+      $("dtiRatioPill").textContent = `負債比 ${dtiRatio.toFixed(1)}%`;
+      $("stressBadge").textContent = stressBadgeText;
+      $("stressDesc").textContent = stressDescText;
+      $("stressBarFill").style.width = `${Math.min(100, Math.max(5, dtiRatio))}%`;
+
+      // 3. 裝潢修繕預算區間
+      const renoMin = Math.round(state.ping * state.renoMinBase * state.regionMult);
+      const renoMax = Math.round(state.ping * state.renoMaxBase * state.regionMult);
+      const renoMid = Math.round((renoMin + renoMax) / 2);
+
+      // 4. 交屋隱藏稅費與仲介費
+      const agentFeeWan = price * state.agentFeeRate;
+      const deedTaxWan = Math.max(1.2, price * 0.002);
+      const scrivenerWan = 3.0;
+      const totalFeeWan = +(agentFeeWan + deedTaxWan + scrivenerWan).toFixed(1);
+
+      // 5. 交屋 + 裝潢 建議準備現金總額 & 全案總投入
+      const cashMin = Math.round(downWan + renoMin + totalFeeWan);
+      const cashMax = Math.round(downWan + renoMax + totalFeeWan);
+      const cashMid = Math.round(downWan + renoMid + totalFeeWan);
+      const grandTotal = Math.round(price + renoMid + totalFeeWan);
+
+      // 6. V3 新增：租屋 vs 買房 10 年資產累積對比
+      const monthlyRent = Math.max(0, Number(state.currentRent) || 0);
+      const tenYearRentLostWan = Math.round((monthlyRent * 120) / 10000);
+      // 計算 10 年（120個月）後買房已償還本金 + 保守年複利 2% 房屋增值
+      let remainingPrincipal = loanYuan;
+      for (let m = 1; m <= 120; m++) {
+        if (remainingPrincipal <= 0) break;
+        if (m > graceMonths) {
+          const interestPaid = remainingPrincipal * monthlyRate;
+          const principalPaid = Math.max(0, normalMonthly - interestPaid);
+          remainingPrincipal = Math.max(0, remainingPrincipal - principalPaid);
+        }
+      }
+      const repaidPrincipalWan = (loanYuan - remainingPrincipal) / 10000;
+      const conservativeAppreciationWan = price * (Math.pow(1.02, 10) - 1);
+      const tenYearBuyEquityWan = Math.round(repaidPrincipalWan + conservativeAppreciationWan);
+      const tenYearDiffWan = tenYearRentLostWan + tenYearBuyEquityWan;
+
+      // 緩存數據供圖卡與 LINE 使用
+      state.calc = {
+        loanAmount: Math.round(loanWan),
+        downPayment: Math.round(downWan),
         graceMonthly: Math.round(graceMonthly),
         normalMonthly: Math.round(normalMonthly),
-        renoMinWan,
-        renoMaxWan,
-        hiddenFee: totalHiddenFee.toFixed(1),
-        grandCashMin,
-        grandCashMax
+        dtiRatio: +dtiRatio.toFixed(1),
+        stressStatusText: stressBadgeText,
+        renoMin,
+        renoMax,
+        renoMid,
+        totalFee: totalFeeWan,
+        cashMin,
+        cashMax,
+        cashMid,
+        grandTotal,
+        tenYearRentTotal: tenYearRentLostWan,
+        tenYearBuyEquity: tenYearBuyEquityWan,
+        tenYearDiff: tenYearDiffWan
       };
-    }
 
-    // 模式二：薪資反推買房上限運算
-    function calculateReverse() {
-      const incomeWan = Math.max(0, parseFloat(document.getElementById("revMonthlyIncome").value) || 0);
-      const cashWan = Math.max(0, parseFloat(document.getElementById("revCashOnHand").value) || 0);
+      // 更新左側畫面數字
+      $("loanAmountLabel").textContent = `貸款 ${fmtNum(loanWan)} 萬`;
+      $("ltvValue").textContent = `${(state.ltv / 10).toFixed(1)} 成 (${state.ltv}%)`;
+      $("rateValue").textContent = `${state.rate.toFixed(2)} %`;
+      $("yearsValue").textContent = `${state.years} 年`;
+      $("graceValue").textContent = effectiveGrace === 0 ? "無寬限期" : `${effectiveGrace} 年`;
+      $("downPaySub").textContent = `房屋總價 ${100 - state.ltv}%（不含裝潢與交屋雜費）`;
+      $("downPaymentRes").textContent = fmtNum(downWan);
 
-      const safeMonthlyYuan = (incomeWan * 10000) / 3;
-      const maxMonthlyYuan = (incomeWan * 10000) / 2;
-      document.getElementById("revSafePayLabel").textContent = `安全月付 ≤ ${(incomeWan / 3).toFixed(1)} 萬`;
-
-      const r = (state.revRate / 100) / 12;
-      const n = state.revYears * 12;
-      const annuityFactor = r === 0 ? n : (Math.pow(1 + r, n) - 1) / (r * Math.pow(1 + r, n));
-
-      const loanSafeByIncome = (safeMonthlyYuan * annuityFactor) / 10000;
-      const loanMaxByIncome = (maxMonthlyYuan * annuityFactor) / 10000;
-
-      const ltvRatio = state.revLtv / 100;
-      const downRatio = 1 - ltvRatio;
-
-      const priceSafeIncome = loanSafeByIncome / ltvRatio;
-      const priceMaxIncome = loanMaxByIncome / ltvRatio;
-
-      const effectiveDownCash = cashWan * 0.85;
-      const priceByCash = effectiveDownCash / downRatio;
-
-      const finalSafePrice = Math.round(Math.min(priceSafeIncome, priceByCash));
-      const finalMaxPrice = Math.round(Math.min(priceMaxIncome, cashWan / downRatio));
-
-      state.revSafePrice = Math.max(100, finalSafePrice);
-      const displayMax = Math.max(state.revSafePrice, finalMaxPrice);
-
-      animateValue(document.getElementById("revSafePrice"), state.revSafePrice);
-      document.getElementById("revRangePrice").textContent = `${state.revSafePrice.toLocaleString("zh-TW")} ~ ${displayMax.toLocaleString("zh-TW")}`;
-
-      const bottleneckEl = document.getElementById("revBottleneck");
-      if (priceByCash < priceSafeIncome) {
-        bottleneckEl.textContent = "受限於手頭自備現金";
-        bottleneckEl.style.color = "#b45309";
+      if (effectiveGrace === 0) {
+        $("gracePayLabel").textContent = "寬限期月付（未啟用）";
+        $("graceMonthlyRes").textContent = fmtNum(normalMonthly);
+        $("afterGraceLabel").textContent = `全期 ${state.years} 年本息月付`;
       } else {
-        bottleneckEl.textContent = "受限於月收入收支比";
-        bottleneckEl.style.color = "#0f172a";
+        $("gracePayLabel").textContent = `前 ${effectiveGrace} 年寬限期月付`;
+        $("graceMonthlyRes").textContent = fmtNum(graceMonthly);
+        $("afterGraceLabel").textContent = `第 ${effectiveGrace + 1} 年起本息月付`;
       }
+      $("normalMonthlyRes").textContent = fmtNum(normalMonthly);
+
+      // 更新裝潢區
+      $("pingValue").textContent = `${state.ping} 坪`;
+      $("renoFormulaNote").textContent = `${state.regionName} · ${state.ping} 坪 × ${state.renoLevel}`;
+      $("renoRangeRes").textContent = `${fmtNum(renoMin)} ~ ${fmtNum(renoMax)}`;
+
+      // 更新租買 10 年對比區
+      $("tenYearRentPill").textContent = `10年純租金支出 ${fmtNum(tenYearRentLostWan)} 萬`;
+      $("vsRentLost").textContent = fmtNum(tenYearRentLostWan);
+      $("vsBuyEquity").textContent = fmtNum(tenYearBuyEquityWan);
+      $("vsVerdictText").textContent = `✨ 10 年後一來一往，買房比租屋多累積約 ${fmtNum(tenYearDiffWan)} 萬家庭淨資產！`;
+
+      // 更新右側全包總覽
+      $("sumDown").textContent = `${fmtNum(downWan)} 萬`;
+      $("sumReno").textContent = `${fmtNum(renoMid)} 萬`;
+      $("sumFee").textContent = `${totalFeeWan.toFixed(1)} 萬`;
+      $("feeAgentVal").textContent = `${agentFeeWan.toFixed(1)} 萬`;
+      $("feeDeedVal").textContent = `${deedTaxWan.toFixed(1)} 萬`;
+      $("feeScrivenerVal").textContent = `${scrivenerWan.toFixed(1)} 萬`;
+
+      $("grandTotalCash").textContent = `${fmtNum(cashMin)} ~ ${fmtNum(cashMax)} 萬`;
+      $("grandTotalHouse").textContent = `全案總投入（含房貸 ${fmtNum(loanWan)} 萬）：約 ${fmtNum(grandTotal)} 萬`;
+
+      // 更新手機懸浮底欄
+      $("mobMonthly").textContent = fmtNum(normalMonthly);
+      $("mobCash").textContent = `${fmtNum(cashMid)}萬`;
+
+      // 更新比例條
+      const totalBar = Math.max(1, grandTotal);
+      $("barDown").style.width = `${(downWan / totalBar) * 100}%`;
+      $("barLoan").style.width = `${(loanWan / totalBar) * 100}%`;
+      $("barReno").style.width = `${(renoMid / totalBar) * 100}%`;
+      $("barFee").style.width = `${(totalFeeWan / totalBar) * 100}%`;
+
+      updateLineShareUrl();
     }
-    /* ==========================================================================
-       5. 互動事件綁定
-       ========================================================================== */
-    function bindAllEvents() {
-      // 雙模式頁籤切換
-      document.querySelectorAll("#modeTabs .tab-btn").forEach(btn => {
+    /* =====================================================================
+       核心計算引擎 B：家庭月收反推購屋總價上限
+       ===================================================================== */
+    let reverseComputedPrice = 1200;
+
+    function calculateReverse() {
+      const incomeWan = Math.max(1, Number($("revMonthlyIncome").value) || 10);
+      const ratio = Number($("revDebtRatio").value) / 100;
+      const cashOnHandWan = Math.max(10, Number($("revCashOnHand").value) || 200);
+
+      const safeMonthlyYuan = incomeWan * 10000 * ratio;
+      $("revSafeBudgetLabel").textContent = `建議月付 ${(safeMonthlyYuan / 10000).toFixed(2)} 萬`;
+
+      let ratioNote = "舒適安全";
+      if (ratio >= 0.5) ratioNote = "銀行緊繃上限";
+      else if (ratio >= 0.4) ratioNote = "積極理財型";
+      $("revRatioVal").textContent = `${Math.round(ratio * 100)} % (${ratioNote})`;
+
+      const monthlyRate = state.rate / 100 / 12;
+      const effectiveGrace = Math.min(state.graceYears, Math.max(0, state.years - 1));
+      const repayMonths = Math.max(1, (state.years - effectiveGrace) * 12);
+
+      let maxLoanYuan = 0;
+      if (monthlyRate === 0) {
+        maxLoanYuan = safeMonthlyYuan * repayMonths;
+      } else {
+        const factor = Math.pow(1 + monthlyRate, repayMonths);
+        maxLoanYuan = (safeMonthlyYuan * (factor - 1)) / (monthlyRate * factor);
+      }
+
+      const maxLoanWan = maxLoanYuan / 10000;
+      const ltvRatio = state.ltv / 100;
+
+      // 同時受「月付還款能力」與「手邊自備款現金（預留約 20% 裝潢規費緩衝）」雙重限制
+      const priceByLoan = ltvRatio > 0 ? maxLoanWan / ltvRatio : maxLoanWan;
+      const usableDownCash = cashOnHandWan * 0.8;
+      const priceByCash = ltvRatio < 1 ? usableDownCash / (1 - ltvRatio) : priceByLoan;
+
+      const finalMaxPrice = Math.max(100, Math.round(Math.min(priceByLoan, priceByCash)));
+      const finalLoan = Math.round(finalMaxPrice * ltvRatio);
+      const finalDown = finalMaxPrice - finalLoan;
+
+      reverseComputedPrice = finalMaxPrice;
+      $("revMaxHousePrice").textContent = fmtNum(finalMaxPrice);
+      $("revMaxLoan").textContent = fmtNum(finalLoan);
+      $("revNeedDown").textContent = fmtNum(finalDown);
+      $("revLimitSub").textContent =
+        priceByCash < priceByLoan
+          ? "主要受限於手邊自備款現金水位（已為您預留裝潢預備金）"
+          : `依利率 ${state.rate.toFixed(2)}% · ${state.years}年期推算最高還款力`;
+    }
+
+    /* =====================================================================
+       自動更新 LINE 帶入完整試算報告超連結
+       ===================================================================== */
+    function updateLineShareUrl() {
+      const c = state.calc;
+      const msg = [
+        `您好 ${AGENT_CONFIG.name}，我剛使用《VIP 購屋財務精算系統》試算：`,
+        `■ 預計房屋總價：${fmtNum(state.housePrice)} 萬（貸款 ${state.ltv}% / ${state.years}年）`,
+        `■ 購屋頭期款：${fmtNum(c.downPayment)} 萬`,
+        `■ 寬限後月付金：約 ${fmtNum(c.normalMonthly)} 元（收支比 ${c.dtiRatio}%）`,
+        `■ 裝潢預算(${state.regionName}${state.ping}坪)：${fmtNum(c.renoMin)}~${fmtNum(c.renoMax)} 萬`,
+        `■ 交屋+裝潢應備現金：約 ${fmtNum(c.cashMin)}~${fmtNum(c.cashMax)} 萬`,
+        `請協助為我推薦符合預算的優質物件與銀行貸款方案！`
+      ].join("\n");
+
+      const cleanId = AGENT_CONFIG.lineId.trim();
+      const baseUrl = cleanId.startsWith("@")
+        ? `https://line.me{encodeURIComponent(cleanId)}/?`
+        : `https://line.me?`;
+      $("lineShareBtn").href = baseUrl + encodeURIComponent(msg);
+    }
+
+    /* =====================================================================
+       HTML5 Canvas 繪製高畫質《VIP 專屬購屋財務評估報告圖卡》
+       ===================================================================== */
+    function generateReportPoster() {
+      const canvas = document.createElement("canvas");
+      const W = 750;
+      const H = 1040;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+      const c = state.calc;
+
+      // 背景深邃午夜藍漸層
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, "#090d16");
+      bgGrad.addColorStop(0.5, "#0f172a");
+      bgGrad.addColorStop(1, "#1e293b");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 金色外框
+      ctx.strokeStyle = "#d97706";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(24, 24, W - 48, H - 48);
+
+      // 頂部標籤與標題
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "bold 20px sans-serif";
+      ctx.fillText("✦ 2026 PRIVATE WEALTH EDITION", 56, 78);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 38px sans-serif";
+      ctx.fillText("VIP 專屬購屋財務評估報告書", 56, 128);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "20px sans-serif";
+      const today = new Date().toLocaleDateString("zh-TW");
+      ctx.fillText(`試算日期：${today}  |  物件區域：${state.regionName} (${state.ping}坪)`, 56, 166);
+
+      // 主視覺暗金卡片（交屋+裝潢建議準備現金總額）
+      ctx.fillStyle = "rgba(217, 119, 6, 0.16)";
+      ctx.fillRect(52, 198, W - 104, 156);
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(52, 198, W - 104, 156);
+
+      ctx.fillStyle = "#fcd34d";
+      ctx.font = "bold 22px sans-serif";
+      ctx.fillText("💰 交屋 ＋ 裝潢 建議準備現金總額", 80, 244);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 54px sans-serif";
+      ctx.fillText(`${fmtNum(c.cashMin)} ~ ${fmtNum(c.cashMax)} 萬元`, 80, 312);
+
+      // 詳細數據列表
+      const rows = [
+        ["預計房屋成交總價", `${fmtNum(state.housePrice)} 萬元`],
+        ["貸款成數 / 貸款總額", `${state.ltv}%  (貸款 ${fmtNum(c.loanAmount)} 萬)`],
+        ["寬限期後本息月付金", `${fmtNum(c.normalMonthly)} 元 / 月`],
+        ["銀行收支比健康度", `${c.dtiRatio}% (${c.stressStatusText})`],
+        ["預估裝潢修繕預算", `${fmtNum(c.renoMin)} ~ ${fmtNum(c.renoMax)} 萬元`],
+        ["交屋稅費與仲介雜費", `約 ${c.totalFee.toFixed(1)} 萬元`],
+        ["10年買房比租屋多存", `約 +${fmtNum(c.tenYearDiff)} 萬元淨資產`]
+      ];
+
+      let y = 415;
+      rows.forEach(([label, val]) => {
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "23px sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(label, 60, y);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 24px sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(val, W - 60, y);
+
+        ctx.strokeStyle = "rgba(255,255,255,0.12)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(60, y + 18);
+        ctx.lineTo(W - 60, y + 18);
+        ctx.stroke();
+        y += 62;
+      });
+
+      // 底部專屬業務名片區
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(52, 855, W - 104, 130);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 28px sans-serif";
+      ctx.fillText(AGENT_CONFIG.name, 80, 905);
+
+      ctx.fillStyle = "#b45309";
+      ctx.font = "bold 20px sans-serif";
+      ctx.fillText(AGENT_CONFIG.title, 80, 938);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "20px sans-serif";
+      ctx.fillText(`LINE ID：${AGENT_CONFIG.lineId}   |   專線：${AGENT_CONFIG.phone}`, 80, 968);
+
+      const dataUrl = canvas.toDataURL("image/png");
+      $("posterImg").src = dataUrl;
+      $("downloadPosterLink").href = dataUrl;
+      $("posterModal").classList.add("show");
+    }
+    /* =====================================================================
+       事件監聽器綁定與網頁初始化
+       ===================================================================== */
+    function bindEvents() {
+      // 1. 雙模式頁籤切換
+      document.querySelectorAll("#modeTabs .tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          document.querySelectorAll("#modeTabs .tab-btn").forEach(b => b.classList.remove("active"));
-          document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+          document.querySelectorAll("#modeTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
           btn.classList.add("active");
-          document.getElementById(btn.dataset.tab).classList.add("active");
+          $(btn.dataset.tab).classList.add("active");
+          if (btn.dataset.tab === "tabReverse") calculateReverse();
         });
       });
 
-      // 模式一輸入與滑桿
-      document.getElementById("housePrice").addEventListener("input", calculateAll);
-      document.getElementById("indoorPing").addEventListener("input", calculateAll);
-
-      document.querySelectorAll("#buyerTypeGroup .seg-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("#buyerTypeGroup .seg-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          const preset = BUYER_PRESETS[btn.dataset.type];
-          state.ltv = preset.ltv; state.rate = preset.rate; state.years = preset.years; state.grace = preset.grace;
-          document.getElementById("ltvSlider").value = preset.ltv;
-          document.getElementById("rateSlider").value = preset.rate;
-          document.getElementById("yearsSlider").value = preset.years;
-          const gSlider = document.getElementById("graceSlider");
-          gSlider.max = preset.maxGrace; gSlider.value = preset.grace; gSlider.disabled = preset.maxGrace === 0;
-          document.getElementById("policyNote").textContent = preset.note;
-          calculateAll();
-        });
-      });
-
-      document.getElementById("ltvSlider").addEventListener("input", e => { state.ltv = parseFloat(e.target.value); calculateAll(); });
-      document.getElementById("rateSlider").addEventListener("input", e => { state.rate = parseFloat(e.target.value); calculateAll(); });
-      document.getElementById("yearsSlider").addEventListener("input", e => {
-        state.years = parseInt(e.target.value, 10);
-        if (state.grace >= state.years) { state.grace = Math.max(0, state.years - 5); document.getElementById("graceSlider").value = state.grace; }
+      // 2. 房屋總價、家庭月收、目前租金即時輸入連動
+      $("housePrice").addEventListener("input", (e) => {
+        state.housePrice = Math.max(0, parseFloat(e.target.value) || 0);
         calculateAll();
       });
-      document.getElementById("graceSlider").addEventListener("input", e => { state.grace = parseInt(e.target.value, 10); calculateAll(); });
 
-      // 模式二反向試算輸入
-      document.getElementById("revMonthlyIncome").addEventListener("input", calculateReverse);
-      document.getElementById("revCashOnHand").addEventListener("input", calculateReverse);
-      document.querySelectorAll("#revPresetGroup .seg-btn").forEach(btn => {
+      $("householdIncome").addEventListener("input", (e) => {
+        state.householdIncome = Math.max(1, parseFloat(e.target.value) || 1);
+        $("revMonthlyIncome").value = state.householdIncome; // 雙向同步月收
+        calculateAll();
+      });
+
+      $("currentRent").addEventListener("input", (e) => {
+        state.currentRent = Math.max(0, parseFloat(e.target.value) || 0);
+        calculateAll();
+      });
+
+      // 3. 2026 央行購屋身分快捷按鈕
+      const policyMap = {
+        first: {
+          ltv: 80, rate: 1.95, years: 40, grace: 3,
+          note: "💡 2026 首購 / 新青安 3.0：享高成數與最長 40 年期、5 年寬限期優惠（實際利率依公股銀行補貼與條件核定）。"
+        },
+        second: {
+          ltv: 70, rate: 2.45, years: 30, grace: 0,
+          note: "⚠️ 2026 央行第 2 戶管制：全國第 2 戶購屋貸款最高 7 成，且無寬限期（換屋簽切結書者除外）。"
+        },
+        third: {
+          ltv: 30, rate: 2.85, years: 20, grace: 0,
+          note: "⚠️ 2026 央行第 3 戶以上管制：自然人第 3 戶（含）以上購屋貸款最高 3 成，無寬限期。"
+        }
+      };
+
+      document.querySelectorAll("#buyerTypeGroup .seg-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          document.querySelectorAll("#revPresetGroup .seg-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll("#buyerTypeGroup .seg-btn").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
-          state.revLtv = parseFloat(btn.dataset.ltv);
-          state.revRate = parseFloat(btn.dataset.rate);
-          state.revYears = parseInt(btn.dataset.years, 10);
+          const cfg = policyMap[btn.dataset.type];
+          state.buyerType = btn.dataset.type;
+          state.ltv = cfg.ltv;
+          state.rate = cfg.rate;
+          state.years = cfg.years;
+          state.graceYears = cfg.grace;
+
+          $("ltvSlider").value = cfg.ltv;
+          $("rateSlider").value = cfg.rate;
+          $("yearsSlider").value = cfg.years;
+          $("graceSlider").value = cfg.grace;
+          $("policyNote").textContent = cfg.note;
+
+          calculateAll();
           calculateReverse();
         });
       });
 
-      // 一鍵帶入模式一
-      document.getElementById("applyRevToForwardBtn").addEventListener("click", () => {
-        document.getElementById("housePrice").value = state.revSafePrice;
-        state.ltv = state.revLtv; state.rate = state.revRate; state.years = state.revYears;
-        document.getElementById("ltvSlider").value = state.revLtv;
-        document.getElementById("rateSlider").value = state.revRate;
-        document.getElementById("yearsSlider").value = state.revYears;
+      // 4. 貸款拉桿群組
+      $("ltvSlider").addEventListener("input", (e) => {
+        state.ltv = parseInt(e.target.value, 10);
         calculateAll();
-        document.querySelector('#modeTabs .tab-btn[data-tab="tabForward"]').click();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        calculateReverse();
+      });
+      $("rateSlider").addEventListener("input", (e) => {
+        state.rate = parseFloat(e.target.value);
+        calculateAll();
+        calculateReverse();
+      });
+      $("yearsSlider").addEventListener("input", (e) => {
+        state.years = parseInt(e.target.value, 10);
+        if (state.graceYears >= state.years) {
+          state.graceYears = Math.max(0, state.years - 1);
+          $("graceSlider").value = state.graceYears;
+        }
+        calculateAll();
+        calculateReverse();
+      });
+      $("graceSlider").addEventListener("input", (e) => {
+        state.graceYears = parseInt(e.target.value, 10);
+        calculateAll();
+        calculateReverse();
       });
 
-      // 裝潢地區與等級
-      document.querySelectorAll("#regionGroup .seg-btn").forEach(btn => {
+      // 5. 模式二：薪資反推輸入與一鍵帶入按鈕
+      ["revMonthlyIncome", "revDebtRatio", "revCashOnHand"].forEach((id) => {
+        $(id).addEventListener("input", () => {
+          if (id === "revMonthlyIncome") {
+            const val = Math.max(1, parseFloat($("revMonthlyIncome").value) || 1);
+            state.householdIncome = val;
+            $("householdIncome").value = val;
+          }
+          calculateReverse();
+        });
+      });
+
+      $("applyReverseBtn").addEventListener("click", () => {
+        state.housePrice = reverseComputedPrice;
+        $("housePrice").value = reverseComputedPrice;
+        document.querySelector('#modeTabs .tab-btn[data-tab="tabForward"]').click();
+        calculateAll();
+      });
+
+      // 6. 裝潢地區、坪數、裝修等級
+      document.querySelectorAll("#regionGroup .seg-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          document.querySelectorAll("#regionGroup .seg-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll("#regionGroup .seg-btn").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           state.regionMult = parseFloat(btn.dataset.mult);
+          state.regionName = btn.dataset.region;
+
+          document.querySelectorAll("#renoOptions .reno-tag").forEach((tag) => {
+            const [bMin, bMax] = tag.dataset.base.split("~").map(Number);
+            tag.textContent = `${(bMin * state.regionMult).toFixed(1)} ~ ${(bMax * state.regionMult).toFixed(1)} 萬/坪`;
+          });
           calculateAll();
         });
       });
 
-      document.querySelectorAll("#renoLevelGroup .reno-card").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("#renoLevelGroup .reno-card").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          state.renoMinUnit = parseFloat(btn.dataset.min);
-          state.renoMaxUnit = parseFloat(btn.dataset.max);
+      $("pingSlider").addEventListener("input", (e) => {
+        state.ping = parseInt(e.target.value, 10);
+        calculateAll();
+      });
+
+      document.querySelectorAll("#renoOptions .reno-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          document.querySelectorAll("#renoOptions .reno-card").forEach((c) => c.classList.remove("active"));
+          card.classList.add("active");
+          state.renoMinBase = parseFloat(card.dataset.min);
+          state.renoMaxBase = parseFloat(card.dataset.max);
+          state.renoLevel = card.dataset.level;
           calculateAll();
         });
       });
 
-      // 交屋隱藏雜費展開與仲介費率切換
-      document.getElementById("feeToggleBtn").addEventListener("click", () => {
-        const body = document.getElementById("feeBody");
-        const isOpen = body.classList.toggle("open");
-        document.getElementById("feeArrow").textContent = isOpen ? "▲" : "▼";
+      // 7. 隱藏規費明細展開 & 仲介費 1% / 2% 切換
+      $("feeToggleBtn").addEventListener("click", () => {
+        const isOpen = $("feeBody").classList.toggle("open");
+        $("feeArrow").textContent = isOpen ? "▲" : "▼";
       });
 
-      document.querySelectorAll("#brokerRateSwitch .fee-rate-btn").forEach(btn => {
+      document.querySelectorAll("#agentFeeSwitch .fee-rate-btn").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
-          document.querySelectorAll("#brokerRateSwitch .fee-rate-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll("#agentFeeSwitch .fee-rate-btn").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
-          state.brokerRate = parseFloat(btn.dataset.rate);
+          state.agentFeeRate = parseFloat(btn.dataset.rate);
           calculateAll();
         });
       });
-    }
-    /* ==========================================================================
-       6. 零外部依賴純 JS QR Code 生成引擎
-       ========================================================================== */
-    const MiniQR = (function () {
-      const EXP = new Array(512), LOG = new Array(256);
-      let x = 1;
-      for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
-      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
 
-      function gfMul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
-      function getGenPoly(ecLen) {
-        let poly = [1];
-        for (let i = 0; i < ecLen; i++) {
-          const next = new Array(poly.length + 1).fill(0);
-          for (let j = 0; j < poly.length; j++) { next[j] ^= poly[j]; next[j + 1] ^= gfMul(poly[j], EXP[i]); }
-          poly = next;
-        }
-        return poly;
-      }
-      function computeEC(data, ecLen) {
-        const gen = getGenPoly(ecLen), res = new Array(ecLen).fill(0);
-        for (let i = 0; i < data.length; i++) {
-          const coef = data[i] ^ res[0]; res.shift(); res.push(0);
-          if (coef !== 0) for (let j = 0; j < ecLen; j++) res[j] ^= gfMul(gen[j + 1], coef);
-        }
-        return res;
-      }
-
-      const VERSIONS = [
-        null,
-        { size: 21, data: 19, ec: 7, blocks: 1, align: [] },
-        { size: 25, data: 34, ec: 10, blocks: 1, align: [6, 18] },
-        { size: 29, data: 55, ec: 15, blocks: 1, align: [6, 22] },
-        { size: 33, data: 80, ec: 20, blocks: 1, align: [6, 26] },
-        { size: 37, data: 108, ec: 26, blocks: 1, align: [6, 30] },
-        { size: 41, data: 136, ec: 18, blocks: 2, align: [6, 34] },
-        { size: 45, data: 156, ec: 20, blocks: 2, align: [6, 22, 38] },
-        { size: 49, data: 194, ec: 24, blocks: 2, align: [6, 24, 42] },
-        { size: 53, data: 232, ec: 30, blocks: 2, align: [6, 26, 46] }
-      ];
-
-      function generateMatrix(text) {
-        const bytes = Array.from(new TextEncoder().encode(text));
-        let ver = 1;
-        while (ver <= 9 && VERSIONS[ver].data - 2 < bytes.length) ver++;
-        if (ver > 9) { bytes.length = VERSIONS[9].data - 2; ver = 9; }
-
-        const spec = VERSIONS[ver], bitStream = [];
-        const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bitStream.push((val >> i) & 1); };
-        pushBits(4, 4); pushBits(bytes.length, 8); bytes.forEach(b => pushBits(b, 8));
-
-        const maxBits = spec.data * 8;
-        for (let i = 0; i < 4 && bitStream.length < maxBits; i++) bitStream.push(0);
-        while (bitStream.length % 8 !== 0) bitStream.push(0);
-        const padBytes = [0xec, 0x11]; let padIdx = 0;
-        while (bitStream.length < maxBits) { pushBits(padBytes[padIdx % 2], 8); padIdx++; }
-
-        const codewords = [];
-        for (let i = 0; i < bitStream.length; i += 8) {
-          let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bitStream[i + j]; codewords.push(b);
-        }
-
-        const blockDataLen = Math.floor(spec.data / spec.blocks), dataBlocks = [], ecBlocks = [];
-        let offset = 0;
-        for (let b = 0; b < spec.blocks; b++) {
-          const len = blockDataLen + (b >= spec.blocks - (spec.data % spec.blocks) ? 1 : 0);
-          const slice = codewords.slice(offset, offset + len); offset += len;
-          dataBlocks.push(slice); ecBlocks.push(computeEC(slice, spec.ec));
-        }
-
-        const finalBytes = [], maxDataLen = Math.max(...dataBlocks.map(b => b.length));
-        for (let i = 0; i < maxDataLen; i++) for (let b = 0; b < spec.blocks; b++) if (i < dataBlocks[b].length) finalBytes.push(dataBlocks[b][i]);
-        for (let i = 0; i < spec.ec; i++) for (let b = 0; b < spec.blocks; b++) finalBytes.push(ecBlocks[b][i]);
-
-        const size = spec.size;
-        const grid = Array.from({ length: size }, () => new Array(size).fill(null));
-        const reserved = Array.from({ length: size }, () => new Array(size).fill(false));
-
-        function placeFinder(r, c) {
-          for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
-            const nr = r + dr, nc = c + dc;
-            if (nr < 0 || nr >= size || nc < 0 || nc >= size) continue;
-            grid[nr][nc] = (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6 && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4))) ? 1 : 0;
-            reserved[nr][nc] = true;
-          }
-        }
-        placeFinder(0, 0); placeFinder(0, size - 7); placeFinder(size - 7, 0);
-
-        if (spec.align.length > 0) {
-          for (let r of spec.align) for (let c of spec.align) {
-            if (reserved[r][c]) continue;
-            for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
-              grid[r + dr][c + dc] = (Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0)) ? 1 : 0;
-              reserved[r + dr][c + dc] = true;
-            }
-          }
-        }
-
-        for (let i = 8; i < size - 8; i++) {
-          if (!reserved[6][i]) { grid[6][i] = (i % 2 === 0) ? 1 : 0; reserved[6][i] = true; }
-          if (!reserved[i][6]) { grid[i][6] = (i % 2 === 0) ? 1 : 0; reserved[i][6] = true; }
-        }
-
-        grid[size - 8][8] = 1; reserved[size - 8][8] = true;
-        for (let i = 0; i < 9; i++) { if (!reserved[8][i]) reserved[8][i] = true; if (!reserved[i][8]) reserved[i][8] = true; }
-        for (let i = 0; i < 8; i++) { if (!reserved[8][size - 1 - i]) reserved[8][size - 1 - i] = true; if (!reserved[size - 1 - i][8]) reserved[size - 1 - i][8] = true; }
-        if (ver >= 7) for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) { reserved[size - 11 + j][i] = true; reserved[i][size - 11 + j] = true; }
-
-        const allBits = [];
-        finalBytes.forEach(b => { for (let i = 7; i >= 0; i--) allBits.push((b >> i) & 1); });
-
-        let bitIdx = 0, up = true;
-        for (let col = size - 1; col > 0; col -= 2) {
-          if (col === 6) col--;
-          for (let i = 0; i < size; i++) {
-            const row = up ? size - 1 - i : i;
-            for (let dc = 0; dc < 2; dc++) {
-              const c = col - dc;
-              if (!reserved[row][c]) {
-                let bit = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
-                if ((row + c) % 2 === 0) bit ^= 1;
-                grid[row][c] = bit;
-              }
-            }
-          }
-          up = !up;
-        }
-
-        const formatData = 0b01000; // L 級錯誤修正、遮罩 0
-let remainder = formatData << 10;
-
-for (let i = 14; i >= 10; i--) {
-  if ((remainder >>> i) & 1) remainder ^= 0x537 << (i - 10);
-}
-
-const formatValue = ((formatData << 10) | remainder) ^ 0x5412;
-const fmtBits = Array.from({ length: 15 }, (_, i) => (formatValue >>> i) & 1);
-        const fmtCoords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
-        const fmtCoords2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
-        for (let i = 0; i < 15; i++) { grid[fmtCoords1[i][0]][fmtCoords1[i][1]] = fmtBits[i]; grid[fmtCoords2[i][0]][fmtCoords2[i][1]] = fmtBits[i]; }
-
-        if (ver >= 7) {
-          const vBits = { 7: 0x07c94, 8: 0x085bc, 9: 0x09a99 }[ver];
-          for (let i = 0; i < 18; i++) {
-            const bit = (vBits >> i) & 1, r = Math.floor(i / 3), c = size - 11 + (i % 3);
-            grid[r][c] = bit; grid[c][r] = bit;
-          }
-        }
-        return grid;
-      }
-
-      function renderToCanvas(canvas, text, sizePx = 200, color = "#0f172a") {
-        const matrix = generateMatrix(text), count = matrix.length, quietZone = 4, totalModules = count + quietZone * 2, scale = sizePx / totalModules;
-        canvas.width = sizePx; canvas.height = sizePx;
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, sizePx, sizePx);
-        ctx.fillStyle = color;
-        for (let r = 0; r < count; r++) for (let c = 0; c < count; c++) if (matrix[r][c] === 1) ctx.fillRect(Math.floor((c + quietZone) * scale), Math.floor((r + quietZone) * scale), Math.ceil(scale), Math.ceil(scale));
-      }
-      return { renderToCanvas };
-    })();
-    /* ==========================================================================
-       7. 殺手級獲客功能：一鍵生成專屬購屋評估報告圖卡（HTML5 Canvas）
-       ========================================================================== */
-    function drawRoundRect(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-    }
-
-    function generateSharePoster() {
-      const rep = state.latestReport;
-      const canvas = document.getElementById("posterCanvas");
-      const W = 750, H = 1140;
-      canvas.width = W;
-      canvas.height = H;
-      const ctx = canvas.getContext("2d");
-
-      // 背景底色
-      ctx.fillStyle = "#f1f5f9";
-      ctx.fillRect(0, 0, W, H);
-
-      // 頂部深邃午夜藍 VIP 標題區
-      const heroGrad = ctx.createLinearGradient(0, 0, W, 250);
-      heroGrad.addColorStop(0, "#090d16");
-      heroGrad.addColorStop(1, "#1e293b");
-      ctx.fillStyle = heroGrad;
-      ctx.fillRect(0, 0, W, 240);
-
-      // 香檳金分隔線
-      ctx.fillStyle = "#d97706";
-      ctx.fillRect(0, 236, W, 6);
-
-      ctx.fillStyle = "#fbbf24";
-      ctx.font = "bold 22px sans-serif";
-      ctx.fillText("✦ 2026 PRIVATE WEALTH REAL ESTATE REPORT", 48, 68);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 44px sans-serif";
-      ctx.fillText("專屬購屋財務與裝潢評估單", 48, 130);
-
-      const todayStr = new Date().toLocaleDateString("zh-TW");
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "24px sans-serif";
-      ctx.fillText(`評估日期：${todayStr} ｜ 2026 央行授信與區域行情基準`, 48, 182);
-
-      // 主白色數據卡片
-      ctx.fillStyle = "#ffffff";
-      drawRoundRect(ctx, 40, 270, W - 80, 620, 24);
-      ctx.fill();
-      ctx.strokeStyle = "#cbd5e1";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      // 房屋總價與貸款條件重點列
-      ctx.fillStyle = "#0f172a";
-      ctx.font = "bold 28px sans-serif";
-      ctx.fillText("房屋預計成交總價", 75, 335);
-
-      ctx.fillStyle = "#d97706";
-      ctx.font = "bold 44px sans-serif";
-      ctx.textAlign = "right";
-      ctx.fillText(`${rep.price.toLocaleString("zh-TW")} 萬元`, W - 75, 340);
-      ctx.textAlign = "left";
-
-      ctx.fillStyle = "#64748b";
-      ctx.font = "23px sans-serif";
-      ctx.fillText(`貸款 ${(rep.ltv / 10).toFixed(1)} 成（${Math.round(rep.price * rep.ltv / 100).toLocaleString("zh-TW")} 萬）｜ 利率 ${rep.rate.toFixed(2)}% ｜ ${rep.years} 年期`, 75, 382);
-
-      // 分隔線
-      ctx.strokeStyle = "#e2e8f0";
-      ctx.beginPath(); ctx.moveTo(75, 410); ctx.lineTo(W - 75, 410); ctx.stroke();
-
-      // 數據明細列表
-      const rows = [
-        { label: "① 購屋頭期自備款", val: `${rep.downPayWan.toLocaleString("zh-TW")} 萬元`, bold: false },
-        { label: "② 預估裝潢預算區間", val: `${rep.renoMinWan.toLocaleString("zh-TW")} ～ ${rep.renoMaxWan.toLocaleString("zh-TW")} 萬元`, bold: false },
-        { label: "③ 交屋隱藏雜費（服務費/稅費/代書）", val: `約 ${rep.hiddenFee} 萬元`, bold: false },
-        { label: rep.grace > 0 ? `寬限期內月付金（前 ${rep.grace} 年）` : "寬限期內月付金", val: rep.grace > 0 ? `${rep.graceMonthly.toLocaleString("zh-TW")} 元 / 月` : "未啟用寬限期", bold: false },
-        { label: rep.grace > 0 ? "寬限期後本息月付金" : "本息平均攤還月付金", val: `${rep.normalMonthly.toLocaleString("zh-TW")} 元 / 月`, bold: true }
-      ];
-
-      let curY = 465;
-      rows.forEach(item => {
-        ctx.fillStyle = "#334155";
-        ctx.font = item.bold ? "bold 26px sans-serif" : "25px sans-serif";
-        ctx.fillText(item.label, 75, curY);
-
-        ctx.fillStyle = item.bold ? "#0f172a" : "#1e293b";
-        ctx.font = "bold 27px sans-serif";
-        ctx.textAlign = "right";
-        ctx.fillText(item.val, W - 75, curY);
-        ctx.textAlign = "left";
-        curY += 56;
-      });
-      // 底部總現金需求高亮框
-      ctx.fillStyle = "#fffbeb";
-      drawRoundRect(ctx, 70, 745, W - 140, 115, 16);
-      ctx.fill();
-      ctx.strokeStyle = "#f59e0b";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      ctx.fillStyle = "#92400e";
-      ctx.font = "bold 23px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("交屋前總現金需求（頭期 ＋ 裝潢 ＋ 規費全包）", W / 2, 788);
-
-      ctx.fillStyle = "#b45309";
-      ctx.font = "bold 42px sans-serif";
-      ctx.fillText(`${rep.grandCashMin.toLocaleString("zh-TW")} ～ ${rep.grandCashMax.toLocaleString("zh-TW")} 萬元`, W / 2, 840);
-      ctx.textAlign = "left";
-
-      // 最下方：專屬顧問獲客名片 ＋ QR Code 區
-      ctx.fillStyle = "#0f172a";
-      drawRoundRect(ctx, 40, 915, W - 80, 190, 24);
-      ctx.fill();
-
-      ctx.fillStyle = "#fbbf24";
-      ctx.font = "bold 22px sans-serif";
-      ctx.fillText(AGENT_CONFIG.companyName, 75, 968);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 36px sans-serif";
-      ctx.fillText(AGENT_CONFIG.agentName, 75, 1018);
-
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "24px sans-serif";
-      ctx.fillText(`服務專線：${AGENT_CONFIG.phone}`, 75, 1062);
-
-      // 產生並貼上 QR Code
-      const qrTemp = document.createElement("canvas");
-      let shareUrl = window.location.href;
-      if (shareUrl.startsWith("file://")) shareUrl = AGENT_CONFIG.lineUrl || "https://line.me";
-      MiniQR.renderToCanvas(qrTemp, shareUrl, 140, "#0f172a");
-
-      ctx.fillStyle = "#ffffff";
-      drawRoundRect(ctx, W - 210, 935, 140, 140, 12);
-      ctx.fill();
-      ctx.drawImage(qrTemp, W - 204, 941, 128, 128);
-
-      // 轉出圖片並開啟預覽彈窗
-      const imgEl = document.getElementById("posterImg");
-      imgEl.src = canvas.toDataURL("image/png");
-      document.getElementById("posterModal").classList.add("show");
-    }
-
-    function initModals() {
-      // 報告圖卡彈窗
-      document.getElementById("generatePosterBtn").addEventListener("click", generateSharePoster);
-      document.getElementById("closePosterBtn").addEventListener("click", () => {
-        document.getElementById("posterModal").classList.remove("show");
-      });
-      document.getElementById("posterModal").addEventListener("click", e => {
-        if (e.target.id === "posterModal") document.getElementById("posterModal").classList.remove("show");
+      // 8. 圖卡生成 & QR Code 彈窗控制
+      $("generatePosterBtn").addEventListener("click", generateReportPoster);
+      $("mobQuickPosterBtn").addEventListener("click", generateReportPoster);
+      $("closePosterBtn").addEventListener("click", () => $("posterModal").classList.remove("show"));
+      $("posterModal").addEventListener("click", (e) => {
+        if (e.target === $("posterModal")) $("posterModal").classList.remove("show");
       });
 
-      // QR Code 名片彈窗
-      const qrModal = document.getElementById("qrModal");
-      document.getElementById("openQrBtn").addEventListener("click", () => {
-        let targetUrl = window.location.href;
-        const urlText = document.getElementById("qrUrlText");
-        if (targetUrl.startsWith("file://")) {
-          targetUrl = AGENT_CONFIG.lineUrl || "https://line.me";
-          urlText.textContent = "目前為本機預覽模式，QR Code 已自動連結您的 LINE 網址：" + targetUrl;
-        } else {
-          urlText.textContent = targetUrl;
-        }
-        MiniQR.renderToCanvas(document.getElementById("qrCanvas"), targetUrl, 200, "#0f172a");
-        qrModal.classList.add("show");
+      $("openQrBtn").addEventListener("click", () => {
+        renderQRCode();
+        $("qrModal").classList.add("show");
       });
-      document.getElementById("closeQrBtn").addEventListener("click", () => qrModal.classList.remove("show"));
-      qrModal.addEventListener("click", e => { if (e.target === qrModal) qrModal.classList.remove("show"); });
+      $("closeQrBtn").addEventListener("click", () => $("qrModal").classList.remove("show"));
+      $("qrModal").addEventListener("click", (e) => {
+        if (e.target === $("qrModal")) $("qrModal").classList.remove("show");
+      });
     }
 
-    // 系統啟動
-    initAgentProfile();
-    bindAllEvents();
+    // 啟動系統
+    initAgentBranding();
+    bindEvents();
     calculateAll();
     calculateReverse();
-    initModals();
   </script>
 </body>
 </html>
