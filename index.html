@@ -1780,12 +1780,22 @@
         });
       });
 
-      $("applyReverseBtn").addEventListener("click", () => {
+            $("applyReverseBtn").addEventListener("click", () => {
         state.housePrice = reverseComputedPrice;
         $("housePrice").value = reverseComputedPrice;
-        document.querySelector('#modeTabs .tab-btn[data-tab="tabForward"]').click();
         calculateAll();
+
+        // 留在原頁面不跳走，給予明確的完成回饋動畫
+        const btn = $("applyReverseBtn");
+        btn.textContent = `✅ 已將上限 ${fmtNum(reverseComputedPrice)} 萬同步更新至全包總覽！`;
+        btn.style.background = "linear-gradient(135deg, #059669 0%, #047857 100%)";
+
+        setTimeout(() => {
+          btn.textContent = "⚡ 一鍵將反推總價帶入全包預算與壓力測試";
+          btn.style.background = "";
+        }, 2500);
       });
+
 
       // 6. 裝潢地區、坪數、裝修等級
       document.querySelectorAll("#regionGroup .seg-btn").forEach((btn) => {
